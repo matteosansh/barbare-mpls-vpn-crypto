@@ -1212,18 +1212,25 @@ function planBox(){
 }
 /* ---------- TITRE ET RÉGLAGES ---------- */
 function heroArt(){
-  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const pts=[];for(let i=0;i<34;i++){const x=40+rnd()*400,y=50+rnd()*400;const d=(x*0.62+y-430)/1.18;if(Math.abs(d)<26)continue;pts.push([x,y,d>0?1:0,Math.abs(d)<70]);}
-  const dots=pts.map((p,i)=>{const st='style="animation-delay:'+(600+i*35)+'ms"';
-    const sv=p[3]?'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="17" class="sv" '+st+'/>':"";
-    return sv+(p[2]?'<g class="pt" '+st+' transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')"><path d="M-8 -8L8 8M8 -8L-8 8" class="cx"/></g>':'<circle class="pt dt" '+st+' cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8"/>');}).join("");
-  return '<svg viewBox="0 0 480 500" role="img" aria-label="Deux classes de points tranchées par une frontière de décision">'+
+  const d=i=>'style="animation-delay:'+(500+i*90)+'ms"';
+  const node=(x,y,r,lab,i,acid)=>'<g class="pt" '+d(i)+' transform="translate('+x+' '+y+')"><circle r="'+r+'" style="fill:var(--paper);stroke:var(--ink);stroke-width:5"/>'+(acid?'<circle r="'+(r+9)+'" class="sv"/>':'')+'<text y="7" text-anchor="middle" style="font-family:Anton;font-size:19px;fill:var(--ink)">'+lab+'</text></g>';
+  const tag=(x,y,t,i)=>'<g class="pt" '+d(i)+' transform="translate('+x+' '+y+') rotate(-8)"><rect x="-22" y="-16" width="44" height="30" style="fill:var(--acid)"/><text y="8" text-anchor="middle" style="font-family:Anton;font-size:20px;fill:var(--paper)">'+t+'</text></g>';
+  return '<svg viewBox="0 0 480 500" role="img" aria-label="Un chemin MPLS avec ses labels, protégé par un tunnel IPsec chiffré">'+
   '<polygon class="slab" points="70,0 480,0 410,500 0,500"/>'+
   '<polygon class="card" points="96,34 448,26 392,470 40,478"/>'+
   '<g clip-path="url(#cl)"><clipPath id="cl"><polygon points="96,34 448,26 392,470 40,478"/></clipPath>'+
-  '<line class="mg" x1="20" y1="430" x2="470" y2="150"/><line class="mg" x1="20" y1="520" x2="470" y2="240"/>'+dots+
-  '<path class="cut" d="M10 478 L130 400 L118 392 L262 300 L250 292 L470 160"/></g>'+
-  '<text x="300" y="470" class="lbl">f(x) = 0</text></svg>';
+  /* tunnel IPsec : deux parois pointillées */
+  '<path class="mg" d="M92 372 Q230 92 404 176" style="fill:none"/><path class="mg" d="M118 402 Q246 150 412 214" style="fill:none"/>'+
+  /* le LSP, tracé à la volée */
+  '<path class="cut" d="M92 400 L150 330 L232 300 L300 330 L362 258 L414 188"/>'+
+  node(92,400,20,"CE",0)+node(150,330,24,"PE",1,1)+node(232,300,22,"P",2)+node(300,330,22,"P",3)+node(362,258,24,"PE",4,1)+node(414,188,20,"CE",5)+
+  /* labels : push, swap, pop (PHP) */
+  tag(182,280,"17",6)+tag(268,354,"24",7)+tag(316,262,"3",8)+
+  /* cadenas IPsec au sommet du tunnel */
+  '<g class="pt" '+d(9)+' transform="translate(232 152)"><path d="M-16 -6 V-20 A16 16 0 0 1 16 -20 V-6" style="fill:none;stroke:var(--ink);stroke-width:7"/><rect x="-26" y="-8" width="52" height="40" style="fill:var(--ink)"/><circle cy="9" r="6" style="fill:var(--acid)"/></g>'+
+  '<text x="282" y="122" class="lbl" style="font-size:22px">ESP · IKEv2</text>'+
+  '<text x="128" y="72" class="lbl" style="font-size:22px">f(Enc(x)) = Enc(f(x))</text></g>'+
+  '<text x="112" y="458" class="lbl">push · swap · pop</text></svg>';
 }
 function titleScreen(){
   $("#v-title").innerHTML='<div class="title"><div class="tl"><h1 class="big"><span class="y">Barbare</span>'+META.titleLines.map((t,i)=>'<span'+(i===META.titleLines.length-1&&i>0?' class="o"':'')+'>'+esc(t)+'</span>').join("")+'</h1><p>Tout ton cours en un jeu : '+LEVELS.length+' chapitres, '+ALLQ.length+' questions tirées de '+esc(META.sources)+'. Choisis ta difficulté et le temps qu’il te reste. Une question n’est maîtrisée qu’après 3 bonnes réponses sur 3 jours différents.</p><div class="btns"><button class="btn y" id="startB"><span>'+(S.setup?"Continuer":"Choisir mon mode")+'</span></button><span class="press">Entrée</span></div>'+
