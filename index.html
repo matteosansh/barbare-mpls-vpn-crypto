@@ -294,6 +294,100 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 *:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
 .ch:focus-visible,.opt:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 @media(max-width:800px){.wkgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.wknav{max-height:30vh;border-right:0;border-bottom:2px solid var(--ink2)}.wkbar h2{font-size:24px}.wkbar input{flex:1 1 100%;order:3}.wksec.hit{margin-left:-10px;padding-left:8px}}
+
+.mx{display:flex;align-items:center;gap:10px}.mx .mxl{font-weight:800;font-size:1.1em;white-space:nowrap}.mx .qtab{border-left:3px solid currentColor;border-right:3px solid currentColor}
+.calc{position:fixed;right:18px;bottom:18px;z-index:60;width:300px;background:var(--ink2);color:var(--paper);border:2px solid var(--acid);box-shadow:8px 8px 0 var(--acid);padding:12px;font-family:inherit;animation:calcIn .42s cubic-bezier(.2,1.4,.4,1);overflow:hidden;transform-origin:100% 100%}
+@keyframes calcIn{0%{transform:translateX(120%) skewX(-14deg);opacity:0}60%{transform:translateX(-4%) skewX(3deg);opacity:1}100%{transform:none}}
+.calc::before{content:"";position:absolute;inset:-40% auto -40% -60%;width:45%;background:var(--acid);transform:skewX(-24deg);opacity:.9;pointer-events:none;animation:calcSlash .55s .08s ease-in both;z-index:3}
+@keyframes calcSlash{from{left:-60%}to{left:160%}}
+.calc.out{animation:calcOut .22s ease-in forwards}
+@keyframes calcOut{to{transform:translateX(115%) skewX(-14deg);opacity:0}}
+.calc .ck{transition:background .12s,color .12s}
+.calc .ck.hit{animation:ckHit .26s ease-out}
+@keyframes ckHit{0%{transform:scale(.84) rotate(-4deg);background:var(--acid);color:var(--ink)}60%{transform:scale(1.06) rotate(1deg)}100%{transform:none}}
+.calc .ck.eq.hit{animation:ckEq .34s ease-out}
+@keyframes ckEq{0%{transform:scale(.8) skewX(-12deg);box-shadow:0 0 0 0 var(--acid)}50%{transform:scale(1.12) skewX(-6deg);box-shadow:0 0 0 8px transparent}100%{transform:none}}
+.calc .cres{transform-origin:100% 50%}
+.calc .cres.tick{animation:cTick .18s ease-out}
+@keyframes cTick{from{opacity:.35;transform:translateY(-4px)}}
+.calc .cres.pop{animation:cPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cPop{0%{transform:scale(1.6) skewX(-12deg);color:var(--paper)}100%{transform:none}}
+.calc.flash{animation:cFlash .35s ease-out}
+@keyframes cFlash{0%{box-shadow:14px 14px 0 var(--acid)}100%{box-shadow:8px 8px 0 var(--acid)}}
+.calc.shake{animation:cShake .4s}
+@keyframes cShake{20%,60%{transform:translateX(-8px) rotate(-1deg)}40%,80%{transform:translateX(8px) rotate(1deg)}}
+.calc .chist .new{animation:cHist .35s ease-out}
+@keyframes cHist{from{opacity:0;transform:translateX(30px)}}
+.calc .cuse.ready{animation:cReady .5s ease-out}
+@keyframes cReady{0%{transform:scale(1)}40%{transform:scale(1.04);background:var(--acid);color:var(--ink)}100%{transform:none}}
+.calc .cuse.sent{animation:cSent .4s ease-out}
+@keyframes cSent{0%{transform:translateX(0)}30%{transform:translateX(-14px) skewX(-10deg);background:var(--acid);color:var(--ink)}100%{transform:none}}
+#num.calcfill{animation:numFill .5s ease-out}
+@keyframes numFill{0%{transform:translateX(40px) skewX(-12deg);opacity:.3;box-shadow:0 0 0 0 var(--acid)}60%{transform:translateX(-4px);box-shadow:0 0 0 6px transparent}100%{transform:none}}
+#calcB.calcon2{animation:cBtn .4s ease-out}
+@keyframes cBtn{40%{transform:skewX(-14deg) scale(1.08);background:var(--acid);color:var(--ink)}}
+.calc .ch2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calc .ch2 b{font-family:Anton;text-transform:uppercase;letter-spacing:.04em;font-size:18px}
+.calc .cx{background:none;border:0;color:var(--paper);font-size:24px;line-height:1;cursor:pointer;width:32px;height:32px}
+.calc input{width:100%;box-sizing:border-box;background:var(--ink);color:var(--paper);border:2px solid #444;padding:9px 10px;font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc input:focus{outline:none;border-color:var(--acid)}
+.calc .cres{min-height:26px;text-align:right;font-size:20px;font-weight:800;padding:4px 2px;color:var(--acid);font-family:ui-monospace,Menlo,Consolas,monospace}.calc .cres.err{color:#ff8a8a;font-size:14px}
+.calc .ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.calc .ck{background:var(--ink);color:var(--paper);border:1px solid #444;padding:8px 0;font-size:15px;font-weight:700;cursor:pointer;min-height:36px}
+.calc .ck.d{background:#2a2a2a}.calc .ck.eq{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.calc .ck:hover,.calc .ck:focus-visible{outline:2px solid var(--acid);outline-offset:-2px}
+.calc .chist{font-size:12px;opacity:.7;margin-top:8px;max-height:64px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .cuse{margin-top:8px;width:100%;background:var(--paper);color:var(--ink);border:0;padding:8px;font-weight:800;cursor:pointer}.calc .cuse:disabled{opacity:.35;cursor:default}
+body.light .calc .ck.d{background:#e9e4da}body.light .calc .ck,body.light .calc input{border-color:#c9c2b5}
+#calcB[aria-pressed="true"]{border-color:var(--acid)}
+@media (max-width:700px){.calc{left:8px;right:8px;bottom:8px;width:auto}}
+body.calcon main{margin-left:max(0px,calc((100vw - 1100px - 340px)/2));margin-right:340px}
+@media (max-width:1300px) and (min-width:1001px){body.calcon .qwrap,body.calcon .qwrap.fl{grid-template-columns:1fr}body.calcon .qwrap .qfig,body.calcon .qwrap.fl .qfig{order:-1;transform:none;justify-self:start}}
+@media (max-width:1000px){body.calcon main{margin:auto;padding-bottom:470px}}
+@media (max-width:1000px) and (min-width:701px){.calc{right:12px;bottom:12px}}
+@media (max-width:700px){.calc{padding:8px;box-shadow:4px 4px 0 var(--acid)}.calc .ch2{margin-bottom:4px}.calc .ck{min-height:30px;padding:4px 0;font-size:14px}.calc .ckeys{gap:4px}.calc input{padding:6px 8px;font-size:16px}.calc .cres{font-size:16px;min-height:20px}.calc .chist{display:none}.calc .cuse{margin-top:6px;padding:6px}body.calcon main{padding-bottom:380px}}
+.qsvg .fl{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.qsvg .fd{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-dasharray:7 5;stroke-linecap:round}
+.qsvg .fm{stroke:color-mix(in srgb,var(--ink) 30%,var(--paper));stroke-width:1.5;fill:none;stroke-dasharray:3 4}
+.qsvg .fz{fill:color-mix(in srgb,var(--acid) 28%,var(--paper));stroke:none}
+.qsvg .fz2{fill:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.qsvg .fk2{fill:color-mix(in srgb,var(--ink) 35%,var(--paper))}
+.qsvg .fbox{fill:none;stroke:color-mix(in srgb,var(--ink) 25%,var(--paper));stroke-width:1.5}
+.qsvg .fsv{fill:none;stroke:var(--acid);stroke-width:2.5}
+.qsvg .ft.fw{fill:var(--paper)}
+.qsvg text.ax[text-anchor="end"]{text-anchor:end}.qsvg text.ax[text-anchor="start"]{text-anchor:start}
+.leg i.lna,.leg i.lnd,.leg i.lnk{display:inline-block;width:22px;height:0;border-top:3px solid var(--acid);vertical-align:middle;margin:0 4px 0 8px}
+.leg i.lnd{border-top:3px dashed var(--ink)}.leg i.lnk{border-top-color:var(--ink)}
+.leg i.sq{display:inline-block;width:12px;height:12px;vertical-align:middle;margin:0 4px 0 8px;background:var(--acid)}.leg i.sq.k{background:color-mix(in srgb,var(--ink) 35%,var(--paper))}
+.efig{margin:14px 0 4px;max-width:380px;transform:none!important;box-shadow:6px 6px 0 var(--acid)}
+.wfig{margin:16px 0;max-width:520px;background:var(--paper);color:var(--ink);padding:14px 16px;box-shadow:6px 6px 0 var(--acid)}
+.wfig .leg,.efig .leg{color:var(--ink)}
+.wfig{display:inline-block;vertical-align:top;width:min(100%,430px);margin:14px 14px 6px 0;box-sizing:border-box}
+.wfig .leg{font-size:12.5px;line-height:1.35}
+.wfig .leg,.efig .leg{margin-top:6px}
+.steps{margin:8px 0 6px;padding:9px 14px;background:color-mix(in srgb,var(--ink) 55%,transparent);border-left:4px solid var(--acid);font-variant-numeric:tabular-nums;font-weight:700;font-size:1.02em;line-height:1.65;width:fit-content;max-width:100%;overflow-x:auto}
+.steps>div{white-space:pre-wrap}
+body.light .steps{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.exp .steps,.fb .steps{color:var(--paper)}
+body.light .exp .steps,body.light .fb .steps{color:var(--ink)}
+code.kc{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;font-weight:600;text-transform:none;letter-spacing:0;background:#14161b;color:#e8e6e3;padding:.12em .42em;border-radius:3px;white-space:pre-wrap;word-break:break-word;border:1px solid #2c2f36}
+pre.code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;background:#14161b;color:#e8e6e3;padding:14px 18px;border-left:4px solid var(--acid);overflow-x:auto;white-space:pre;tab-size:4;border-radius:0 4px 4px 0}
+code.kc i,pre.code i{font-style:normal}
+.hk{color:#ff7ab2}.hs{color:#a5d6a7}.hn{color:#f9c97c}.hc{color:#7d8590;font-style:italic!important}.hf{color:#7cc4ff}.hy{color:#ffd166}.ha{color:#b39dff}.hp{color:#ffab70}.ho{color:#ff9e9e}
+.opt code.kc{font-size:1em;padding:.2em .5em}
+.steps code.kc{background:transparent;border:0;padding:0}
+.rankup{position:fixed;left:50%;top:38%;z-index:90;transform:translate(-50%,-50%) skewX(-10deg);background:var(--acid);color:var(--ink);padding:18px 42px 20px;box-shadow:12px 12px 0 var(--ink),12px 12px 0 2px var(--paper);text-align:center;pointer-events:none;animation:rkIn 2.8s cubic-bezier(.2,1.4,.4,1) forwards}
+.rankup small{display:block;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.rankup b{display:block;font-family:Anton;font-weight:400;font-size:clamp(30px,6vw,56px);line-height:1.05;text-transform:uppercase}
+.rankup::before{content:"";position:absolute;inset:-6px -30px;background:var(--paper);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rkSlash .5s .05s ease-out forwards}
+@keyframes rkIn{0%{transform:translate(-50%,-50%) skewX(-10deg) scale(.3) rotate(-8deg);opacity:0}12%{transform:translate(-50%,-50%) skewX(-10deg) scale(1.12) rotate(2deg);opacity:1}20%,85%{transform:translate(-50%,-50%) skewX(-10deg) scale(1);opacity:1}100%{transform:translate(-50%,-50%) skewX(-10deg) translateY(-30px);opacity:0}}
+@keyframes rkSlash{to{transform:scaleX(1);opacity:.0}}
+.rks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}
+.rk1{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;padding:7px 10px;background:var(--ink2);border-left:3px solid #444;opacity:.55}
+.rk1 b{grid-row:span 2;font-family:Anton;font-weight:400;font-size:20px;color:var(--mute,#888)}
+.rk1 span{font-weight:800;font-size:13px;line-height:1.15}.rk1 small{font-size:11px;opacity:.75}
+.rk1.got{opacity:1;border-left-color:var(--acid)}.rk1.got b{color:var(--acid)}
+.rk1.cur{background:var(--acid);color:var(--ink);box-shadow:4px 4px 0 var(--paper)}.rk1.cur b{color:var(--ink)}
+body.light .rk1{background:#ece6da}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -349,9 +443,11 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .tree .tk{display:flex;gap:14px;position:relative;padding-top:12px;border-top:3px solid var(--ink)}
 .tn{border:3px solid var(--ink);padding:6px 10px;text-align:center;min-width:92px;background:var(--paper)}
 .tn b{display:block;font-size:13px}.tn span{font-weight:800;font-size:14px}
-.tree.two{grid-template-columns:1fr 1fr;align-items:start}.tree.two>div{display:grid;justify-items:center;gap:8px}
-.tl{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
+.tree.two{grid-template-columns:1fr;align-items:start;gap:16px}.tree.two>div{display:grid;justify-items:center;gap:8px}.tree .tk .tn{flex:1 1 0;min-width:84px}.tree .tk{max-width:100%}
+.tlab{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
 @media(max-width:760px){.qwrap,.qwrap.fl{grid-template-columns:1fr}.qwrap .qfig,.qwrap.fl .qfig{order:0;transform:none}}
+.tn span{white-space:nowrap;letter-spacing:0}
+.tree .tk .tn{min-width:96px}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
 body.noanim .press{animation:none!important}
@@ -385,27 +481,27 @@ lesson:[
 ["Le label","Identifiant de longueur fixe 32 bits inséré entre l'en-tête de niveau 2 et l'en-tête de niveau 3 : MPLS est dit « de niveau 2,5 ». Dans une trame Ethernet, ethertype 0x8847. On peut empiler plusieurs labels (VPN MPLS, Traffic Engineering)."],
 ["Control plane et data plane","Le control plane s'appuie sur un IGP (OSPF, RIP…) ou BGP et sur un protocole de distribution de labels : LDP (RFC 5036), TDP (Cisco), BGP (VPN), RSVP (TE). Le data plane commute grâce à la LFIB. Chaque LSR construit sa FIB, sa LIB et sa LFIB."],
 ["LDP et PHP","LDP : Hello en UDP vers 224.0.0.2 puis session TCP port 646. Modes Unsolicited Downstream ou Downstream on Demand ; le label est toujours choisi par le LSR aval. Avec le PHP, le dernier routeur annonce le label Implicit-Null (3) : l'avant-dernier fait le pop."],
-["Mise en œuvre Cisco","Interfaces + loopback, IGP incluant les loopbacks, ip cef, puis mpls ip sur les interfaces. Vérifier avec show mpls ip binding (LIB) et show mpls forwarding-table (LFIB)."]],
+["Mise en œuvre Cisco","Interfaces + loopback, IGP incluant les loopbacks, `ip cef`, puis `mpls ip` sur les interfaces. Vérifier avec `show mpls ip binding` (LIB) et `show mpls forwarding-table` (LFIB)."]],
 qs:[
-{q:"Pourquoi le routage « process switching » est-il lent ?",o:["L'OS du routeur refait une recherche longest match dans la table de routage pour chaque datagramme","Il utilise des ASICs trop anciens","Il diffuse chaque paquet sur toutes les interfaces","Il chiffre chaque datagramme"],e:"La décision de routage logicielle est répétée pour chaque paquet, même quand les adresses sont identiques."},
-{q:"Quelle méthode précalcule les décisions de routage (FIB + table de contiguïté) avant l'arrivée du premier paquet ?",o:["CEF (Cisco Express Forwarding)","Fast switching","Process switching","LDP"],e:"Fast switching ne mémorise qu'après le premier paquet d'un flux ; CEF remplit ses tables immédiatement."},
-{q:"Qu'est-ce qu'une FEC ?",o:["Un ensemble de paquets commutés de la même façon (même interface de sortie) sur un routeur","Un champ de l'en-tête IP","Un type de routeur de bordure","Une table de labels"],e:"La Forwarding Equivalence Class regroupe les paquets traités à l'identique ; le label l'identifie."},
-{q:"Qui classe les paquets dans une FEC et insère le label ?",o:["Le routeur d'entrée du domaine MPLS (ingress LSR)","Le LSR de cœur","Le routeur de sortie (egress LSR)","Le poste client"],e:"Le rôle de l'ingress est de classer, marquer avec un label (push) puis commuter."},
-{q:"Opération réalisée par un LSR de cœur sur un paquet étiqueté :",o:["swap (remplacement du label)","push","routage IP complet","chiffrement"],e:"Les LSR de cœur ne font plus de routage : ils remplacent simplement le label."},
-{g:"lfib",p:{},q:"Un LSR a dans sa LFIB l'entrée : label d'entrée 17 → label de sortie 24, interface Fa0/1. Un paquet arrive avec le label 17 : quel label porte-t-il en sortie ?",n:24,t:0,e:"Le LSR fait un swap : il remplace le label d'entrée par le label de sortie de sa LFIB, sans consulter la table de routage."},
-{q:"Taille d'une entrée de label MPLS, en bits :",n:32,t:0,e:"Le label MPLS est un identifiant de longueur fixe 32 bits ; un en-tête MPLS avec pile de labels fait donc un multiple de 32 bits."},
-{q:"Quelle valeur d'ethertype signale au moins un label MPLS dans une trame Ethernet ?",o:["0x8847","0x0800","0x86DD","0x0806"],e:"0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP."},
-{tf:true,q:"Vrai ou faux : on dit que MPLS appartient à la couche 2,5 du modèle OSI.",e:"Le label s'insère entre l'en-tête de niveau 2 et celui de niveau 3."},
-{q:"Quel protocole de distribution de labels est normalisé par la RFC 5036 ?",o:["LDP","TDP","RSVP","OSPF"],e:"TDP est propriétaire Cisco ; RSVP sert à MPLS TE ; BGP sert à MPLS VPN."},
-{q:"Port TCP de la session LDP :",n:646,t:0,e:"Les voisins se découvrent par Hello UDP vers 224.0.0.2, puis ouvrent une connexion TCP sur le port 646."},
-{q:"Avec LDP, quel LSR choisit le label à employer sur un lien ?",o:["Le LSR en aval (downstream)","Le LSR en amont","L'ingress LSR","Le routeur ayant le plus petit identifiant"],e:"L'attribution d'un label à une FEC se fait toujours par le LSR aval par rapport au sens des données."},
-{q:"Dans le mode Downstream on Demand…",o:["un routeur demande explicitement un label pour une FEC","chaque routeur annonce spontanément un label pour chaque préfixe","les labels sont fixés à la main","seul l'egress annonce des labels"],e:"L'annonce spontanée correspond au mode Unsolicited Downstream."},
-{q:"Quelle table le data plane utilise-t-il pour commuter les paquets étiquetés ?",o:["La LFIB","La LIB","La RIB","La table ARP"],e:"La LIB stocke tous les labels reçus ; la LFIB ne garde que les meilleurs, utilisés pour commuter."},
-{q:"Quel label réservé annonce le dernier routeur pour déclencher le PHP ?",n:3,t:0,e:"Implicit-Null = label 3 : l'avant-dernier routeur fait un pop au lieu d'un swap ; ce label n'apparaît jamais sur le lien."},
-{q:"Intérêt du Penultimate Hop Popping :",o:["Éviter au dernier routeur d'analyser un label puis de refaire une recherche dans sa FIB","Chiffrer le dernier saut","Réduire le TTL IP","Supprimer le besoin d'un IGP"],e:"C'est le mode par défaut sur Cisco IOS."},
-{tf:false,q:"Vrai ou faux : MPLS remplace le routage, il n'y a plus besoin d'IGP dans le domaine.",e:"MPLS ne se substitue pas au routage : un IGP (voire un EGP) doit être configuré, il sert à construire les labels."},
-{q:"Commande Cisco qui affiche la LFIB :",o:["show mpls forwarding-table","show mpls ip binding","show ip route","show ip cef summary"],e:"show mpls ip binding affiche la LIB."},
-{q:"Quelle commande active la commutation de labels sur une interface ?",o:["mpls ip","ip cef","mpls ldp router-id","ip vrf forwarding"],e:"ip cef s'active en configuration globale ; mpls ip se tape sur chaque interface du domaine."}]},
+{q:"Pourquoi le routage « process switching » est-il lent ?",o:["Chaque datagramme repasse par une recherche longest match logicielle","Chaque datagramme est mis en file d'attente puis diffusé partout","Chaque datagramme déclenche une requête ARP vers le prochain saut","Chaque datagramme est vérifié par une somme de contrôle chiffrée"],e:"Décision prise par l'OS, paquet par paquet, même pour un flux identique → lent."},
+{q:"Quelle méthode remplit sa FIB et sa table de contiguïté avant l'arrivée du premier paquet ?",o:["CEF","Fast switching","Process switching","Le cache ARP seul"],e:"Fast switching n'enregistre qu'après le premier paquet ; CEF précalcule toutes les destinations."},
+{q:"Qu'est-ce qu'une FEC ?",o:["Un groupe de paquets traités de la même façon par un routeur","Un champ de l'en-tête IP réservé à la qualité de service","Un routeur placé en bordure du domaine MPLS","Une table qui associe chaque label à une interface"],e:"Même FEC → même label → même traitement, sans regarder l'adresse IP."},
+{q:"Quel routeur classe les paquets dans une FEC et insère le premier label ?",o:["L'ingress LSR","L'egress LSR","Le LSR de cœur","Le routeur CE"],e:"À l'entrée du domaine, l'ingress fait le push ; le cœur ne fait que commuter."},
+{q:"Quelle opération un LSR de cœur fait-il sur un paquet étiqueté ?",o:["Un swap du label","Un push d'un nouveau label","Un routage IP complet","Un pop systématique du label"],e:"Le cœur lit seulement le label et le remplace : plus de décision de routage."},
+{q:"Taille d'une entrée de label MPLS, en bits :",n:32,t:0,e:"Une entrée = 32 bits ; une pile de labels fait donc un multiple de 32 bits."},
+{q:"Quelle valeur d'ethertype signale un label MPLS dans une trame Ethernet ?",o:["0x8847","0x0800","0x86DD","0x0806"],e:"0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP : seul 0x8847 annonce MPLS."},
+{tf:true,ek:"shim",q:"Vrai ou faux : on dit que MPLS appartient à la couche 2,5 du modèle OSI.",e:"Le label se glisse entre l'en-tête de niveau 2 et celui de niveau 3."},
+{q:"Quel protocole de distribution de labels est normalisé par la RFC 5036 ?",o:["LDP","TDP","RSVP","OSPF"],e:"TDP est propriétaire Cisco, RSVP sert au Traffic Engineering, OSPF est un IGP."},
+{q:"Port TCP de la session LDP :",n:646,t:0,e:"Découverte par Hello UDP vers 224.0.0.2, puis session TCP sur le port 646."},
+{ek:"ldp",q:"Avec LDP, quel LSR choisit le label utilisé sur un lien ?",o:["Le LSR en aval","Le LSR en amont","L'ingress LSR","Le LSR d'identifiant le plus petit"],e:"Le label sert au récepteur pour retrouver son entrée de LFIB → c'est l'aval qui le choisit."},
+{q:"Que fait un routeur en mode Downstream on Demand ?",o:["Il demande explicitement un label pour une FEC","Il annonce spontanément un label pour chaque préfixe","Il recopie le label reçu sur tous ses liens sortants","Il attend que l'egress lui impose tous les labels"],e:"L'annonce spontanée correspond au mode Unsolicited Downstream."},
+{ek:"lfibbuild",q:"Quelle table le data plane utilise-t-il pour commuter les paquets étiquetés ?",o:["La LFIB","La LIB","La RIB","La FIB"],e:"La LIB garde tous les labels reçus ; la LFIB ne garde que les meilleurs, ceux qui servent à commuter."},
+{g:"lfib",p:{},q:"Un LSR a dans sa LFIB l'entrée : label d'entrée 17 → label de sortie 24, interface Fa0/1. Un paquet arrive avec le label 17 : quel label porte-t-il en sortie ?",n:24,t:0,e:"Swap : le LSR remplace le label d'entrée par le label de sortie de sa LFIB."},
+{q:"Quel label réservé le dernier routeur annonce-t-il pour déclencher le PHP ?",n:3,t:0,ek:"php",e:"Implicit-Null = 3 : l'avant-dernier routeur fait le pop, ce label ne circule jamais."},
+{ek:"php",q:"Quel est l'intérêt du Penultimate Hop Popping ?",o:["Épargner au dernier routeur une double recherche","Épargner à l'avant-dernier routeur la lecture du label","Supprimer le besoin d'un IGP dans le cœur de réseau","Réduire la taille de la LIB sur tous les routeurs"],e:"Sans PHP, l'egress lirait le label puis consulterait sa FIB : deux recherches au lieu d'une."},
+{tf:false,q:"Vrai ou faux : MPLS remplace le routage, il n'y a plus besoin d'IGP dans le domaine.",e:"Les labels sont construits à partir de la table de routage → l'IGP reste indispensable."},
+{q:"Quelle commande Cisco affiche la LFIB ?",o:["`show mpls forwarding-table`","`show mpls ip binding`","`show ip route`","`show mpls ldp neighbor`"],e:"`show mpls ip binding` affiche la LIB ; `show ip route` la table de routage."},
+{q:"Quelle commande active la commutation de labels sur une interface ?",o:["`mpls ip`","`ip cef`","`mpls ldp router-id`","`ip vrf forwarding`"],e:"`ip cef` s'active en configuration globale ; `mpls ip` se tape sur chaque interface du cœur."}]},
 {id:"qz3",code:"QZ3",name:"Quizz de compréhension MPLS",alt:"Boss · Le gardien des labels",boss:1,
 lesson:[
 ["Tables utilisées","MPLS utilise à la fois la table de routage (pour construire les labels) et la table de commutation de labels (pour acheminer)."],
@@ -414,75 +510,76 @@ lesson:[
 ["Ce qui n'est pas étiqueté","Les annonces des protocoles de routage interne, CDP… ne portent pas de label. Le LSR de cœur décrémente le TTL de l'en-tête MPLS, pas celui de l'en-tête IP."],
 ["POP et LDP","Le pop n'est pas réservé aux routeurs de sortie (voir PHP). LDP n'est pas obligatoire : on peut l'utiliser pour distribuer les labels."]],
 qs:[
-{q:"Quelles tables MPLS utilise-t-il ?",o:["Les informations de la table de routage et de la table de commutation","Uniquement la table de routage","Uniquement la table de commutation","Aucune table"],e:"La table de routage sert à construire les labels, la table de commutation à acheminer."},
-{q:"Quel est l'intérêt principal de la table de commutation de labels en cœur de réseau ?",o:["Ne pas recourir à l'algorithme de meilleure correspondance en cœur de réseau","Permettre au routeur de supprimer sa table de routage","Chiffrer les paquets","Remplacer l'IGP"],e:"Elle est aussi plus petite que la table de routage ; mais le routeur ne stocke pas que cette table."},
-{tf:true,q:"Vrai ou faux : la table de commutation de labels est plus petite que la table de routage.",e:"C'est l'un de ses deux intérêts, avec l'absence de recherche longest match."},
-{tf:false,q:"Vrai ou faux : un routeur MPLS ne stocke que la table de commutation, ce qui prend moins de place.",e:"Le routeur garde sa table de routage : MPLS ne remplace pas le routage."},
-{tf:false,q:"Vrai ou faux : un paquet MPLS DOIT avoir le même label sur deux liens consécutifs.",e:"Chaque LSR aval choisit son label : il est en général remplacé (swap)."},
-{tf:true,q:"Vrai ou faux : un paquet MPLS PEUT avoir le même label sur deux liens consécutifs.",e:"Rien n'interdit à deux LSR de choisir la même valeur."},
-{q:"La taille de l'en-tête MPLS est, en bits :",o:["un multiple de 32","exactement 20","exactement 40","un multiple de 8 quelconque"],e:"Chaque entrée de label fait 32 bits et on peut en empiler plusieurs."},
-{tf:false,q:"Vrai ou faux : le LSR de cœur décrémente le TTL de l'en-tête IP.",e:"C'est le TTL de l'en-tête MPLS qui est décrémenté ; l'en-tête IP n'est pas modifié."},
-{tf:false,q:"Vrai ou faux : en MPLS, tous les paquets circulant dans le cœur portent un label.",e:"Les annonces de routage interne, CDP, etc. ne sont pas étiquetées."},
-{tf:false,q:"Vrai ou faux : seuls les routeurs de sortie du réseau MPLS peuvent faire un POP.",e:"Avec le PHP, c'est l'avant-dernier routeur qui fait le pop."},
-{q:"Pour distribuer les labels, on … le protocole LDP.",qo:"Pour distribuer les labels, LDP est-il obligatoire, possible ou à éviter ?",o:["peut utiliser","utilise forcément","évite d'utiliser","ne peut pas utiliser"],e:"D'autres protocoles existent : TDP, BGP (VPN), RSVP (TE)."},
-{g:"stack",p:{},q:"Une pile de 3 labels MPLS ajoute combien d'octets au paquet ?",n:12,t:0,e:"3 × 32 bits = 96 bits = 12 octets."},
-{g:"mtu",p:{},q:"Sur un lien Ethernet de MTU 1500 octets, un paquet porte 2 labels MPLS. Quelle taille maximale (octets) peut avoir le paquet IP transporté ?",n:1492,t:0,e:"2 labels = 2 × 4 = 8 octets ; 1500 − 8 = 1492 octets."},
-{q:"Dans quel cas utilise-t-on une pile d'au moins 3 labels MPLS ?",o:["Couplage MPLS TE et MPLS VPN","Un simple LSP sans VPN","Le transport d'OSPF","Le PHP"],e:"VPN seul : 2 labels ; TE avec RSVP : tunnel ; les deux ensemble : 3 labels ou plus."}]},
+{q:"Quelles tables MPLS utilise-t-il ?",o:["Table de routage et table de commutation","Table de routage uniquement","Table de commutation uniquement","Table ARP et table de commutation"],e:"Routage → construction des labels ; commutation → acheminement des paquets."},
+{q:"Quel est l'intérêt principal de la table de commutation de labels en cœur de réseau ?",o:["Éviter la recherche longest match","Éviter de garder une table de routage","Éviter de distribuer les labels","Éviter d'échanger des annonces IGP"],e:"Un label = une entrée exacte → pas de recherche du préfixe le plus spécifique."},
+{tf:true,q:"Vrai ou faux : la table de commutation de labels est plus petite que la table de routage.",e:"Elle ne garde que les meilleurs labels utiles à la commutation."},
+{tf:false,q:"Vrai ou faux : un routeur MPLS ne stocke que la table de commutation, ce qui prend moins de place.",e:"Il garde sa table de routage : c'est elle qui sert à construire les labels."},
+{tf:false,q:"Vrai ou faux : un paquet MPLS DOIT avoir le même label sur deux liens consécutifs.",e:"Chaque LSR aval choisit son label → le swap change en général la valeur."},
+{tf:true,q:"Vrai ou faux : un paquet MPLS PEUT avoir le même label sur deux liens consécutifs.",e:"Deux LSR indépendants peuvent tout à fait choisir la même valeur."},
+{ek:"shim",q:"Quelle est la taille de l'en-tête MPLS, en bits ?",o:["Un multiple de 32","Exactement 20","Exactement 40","Un multiple de 20"],e:"Une entrée fait 32 bits et on peut en empiler plusieurs."},
+{tf:false,q:"Vrai ou faux : le LSR de cœur décrémente le TTL de l'en-tête IP.",e:"Il décrémente le TTL de l'en-tête MPLS ; l'en-tête IP n'est pas touché."},
+{tf:false,q:"Vrai ou faux : en MPLS, tous les paquets circulant dans le cœur portent un label.",e:"Les annonces IGP ou CDP échangées entre voisins circulent sans label."},
+{tf:false,ek:"php",q:"Vrai ou faux : seuls les routeurs de sortie du réseau MPLS peuvent faire un POP.",e:"Avec le PHP, c'est l'avant-dernier routeur qui fait le pop."},
+{q:"Pour distribuer les labels, on … le protocole LDP.",qo:"Pour distribuer les labels, LDP est-il obligatoire, possible ou à éviter ?",o:["peut utiliser","utilise forcément","évite d'utiliser","ne peut pas utiliser"],e:"D'autres protocoles distribuent aussi des labels : TDP, BGP (VPN), RSVP (TE)."},
+{g:"stack",p:{},q:"Une pile de 3 labels MPLS ajoute combien d'octets au paquet ?",n:12,t:0,e:"1 label = 32 bits = 4 octets\n3 × 4 = 12 octets"},
+{g:"mtu",p:{},q:"Sur un lien Ethernet de MTU 1500 octets, un paquet porte 2 labels MPLS. Quelle taille maximale (octets) peut avoir le paquet IP transporté ?",n:1492,t:0,e:"Chaque label prend 4 octets dans la MTU.\n2 × 4 = 8 octets\n1500 − 8 = 1492 octets"},
+{q:"Dans quel cas utilise-t-on une pile d'au moins 3 labels MPLS ?",o:["MPLS TE combiné à MPLS VPN","Un LSP simple sans VPN ni TE","Le transport des annonces OSPF","Le Penultimate Hop Popping"],e:"VPN → 1 label de plus ; TE (RSVP) → 1 label de tunnel ; les deux → au moins 3."}]},
 /* ================= VPN MPLS ================= */
 {id:"cm4",code:"CH4",name:"Les VPN MPLS",alt:"Réseaux · Les royaumes séparés",boss:0,
 lesson:[
 ["P, PE, CE","Les routeurs P (Provider) sont dans le cœur et ignorent les VPN. Les PE (Provider Edge) raccordent les clients et réalisent les VPN. Les CE (Customer Edge) appartiennent au client et ignorent MPLS."],
 ["VRF","Un PE possède plusieurs tables de routage isolées, les VRF (Virtual Routing and Forwarding) : une par VPN. Deux clients peuvent ainsi utiliser le même plan d'adressage privé. Analogie : les VLAN d'un commutateur."],
 ["RD et route VPNv4","Le Route Distinguisher (64 bits, « ASN:nn » ou « IP:nn ») rend uniques les préfixes. Route VPNv4 = RD + préfixe IPv4, par exemple 100:1:192.168.1.0/24."],
-["Route Target","Communauté étendue BGP (64 bits) : un PE exporte les routes d'une VRF avec un RT, les autres PE importent dans les VRF configurées pour ce RT. Mesh : un seul RT (route-target both). Hub and spoke : RT différents."],
-["MP-BGP","Extension de BGP-4 qui transporte routes IPv6, multicast et VPNv4, et échange les labels VPN entre PE. Voisinage iBGP sur les loopbacks, address-family vpnv4, send-community both."],
+["Route Target","Communauté étendue BGP (64 bits) : un PE exporte les routes d'une VRF avec un RT, les autres PE importent dans les VRF configurées pour ce RT. Mesh : un seul RT (`route-target both`). Hub and spoke : RT différents."],
+["MP-BGP","Extension de BGP-4 qui transporte routes IPv6, multicast et VPNv4, et échange les labels VPN entre PE. Voisinage iBGP sur les loopbacks, `address-family vpnv4`, `send-community both`."],
 ["Sécurité","Un VPN MPLS ne chiffre rien (RFC 4364 §1.6) : il vise la sécurité d'un backbone de niveau 2. Pour chiffrer ou vérifier l'intégrité, il faut ajouter IPsec."]],
 qs:[
-{q:"Quel routeur appartient au cœur de l'opérateur et n'a aucune notion de VPN ?",o:["P (Provider)","PE (Provider Edge)","CE (Customer Edge)","ASBR"],e:"Les PE réalisent les VPN, les CE appartiennent au client."},
-{q:"Quel routeur appartient au client et n'a aucune notion de MPLS ?",o:["CE","PE","P","LSR de cœur"],e:"Le CE est relié à un PE avec un routage classique (RIP, OSPF…)."},
-{q:"Que signifie VRF ?",o:["Virtual Routing and Forwarding","VPN Route Filter","Virtual Router Function","Variable Route Forwarding"],e:"Chaque VRF dispose de sa propre table de routage."},
-{q:"Pourquoi les VRF sont-elles indispensables ?",o:["Isoler les trafics des clients, qui peuvent avoir des plans d'adressage recouvrants","Chiffrer le trafic","Accélérer la commutation","Remplacer LDP"],e:"Un routeur classique n'a qu'une table de routage pour tout le trafic."},
-{q:"Taille d'un Route Distinguisher, en bits :",n:64,t:0,e:"Le RD est un identifiant 64 bits accolé à chaque préfixe IPv4 d'une VRF."},
-{q:"Une route VPNv4 (RD + préfixe IPv4) fait combien de bits, hors masque ?",n:96,t:0,e:"64 bits de RD + 32 bits d'adresse IPv4 = 96 bits."},
-{q:"À quoi sert le Route Distinguisher ?",o:["Rendre uniques des préfixes identiques de VPN différents","Choisir dans quelle VRF importer une route","Chiffrer les routes","Désigner le voisin BGP"],e:"Le choix d'importation est le rôle du Route Target."},
-{q:"Écriture de la route 192.168.1.0/24 de la VRF Red de PE1 si son RD vaut 100:1 :",o:["100:1:192.168.1.0/24","192.168.1.0/24:100:1","1:100:192.168.1.0/24","100.1.192.168.1.0/24"],e:"Une route VPNv4 s'écrit RD:Subnet/Masque."},
-{q:"Rôle du Route Target :",o:["Indiquer avec quelles valeurs les routes d'une VRF sont exportées et dans quelles VRF elles sont importées","Rendre une route unique","Choisir l'IGP","Définir le router-id LDP"],e:"C'est une communauté étendue BGP."},
-{g:"rtimp",p:{},q:"PE2 a deux VRF : RED importe 1:1, BLUE importe 2:2. Une route arrive avec le RT 2:2 : dans quelle VRF est-elle importée ?",o:["BLUE","RED","Les deux","Aucune"],e:"Une route est importée dans chaque VRF configurée pour importer l'un de ses RT : ici BLUE."},
-{q:"Le routeur 1 exporte la VRF FOO avec le RT 100:1 ; le routeur 2 importe le RT 100:1 dans la VRF BAR. Conséquence ?",o:["Les routes de FOO arrivent dans BAR, même si les noms et les RD diffèrent","Rien, car les noms de VRF sont différents","Rien, car les RD sont différents","Les routes sont rejetées"],e:"Le nom de VRF est local au routeur ; seul le RT décide de l'importation."},
-{q:"Topologie « mesh » : combien d'identifiants de RT suffisent ?",n:1,t:0,e:"Un seul RT, configuré avec route-target both, suffit."},
-{q:"À quoi sert typiquement une topologie « hub and spoke » ?",o:["Redistribuer depuis un site central une route par défaut, par exemple un accès Internet","Isoler complètement chaque site","Supprimer MP-BGP","Remplacer les VRF"],e:"Les agences (spokes) passent par le site central (hub)."},
-{q:"Qu'est-ce que MP-BGP ?",o:["Une extension de BGP-4 transportant routes multicast, IPv6 et VPNv4","Un IGP pour le cœur MPLS","Un protocole de chiffrement","Une version propriétaire de LDP"],e:"Il échange aussi les labels VPN entre PE distants."},
-{q:"Pourquoi le voisinage MP-BGP doit-il utiliser l'adresse de loopback du pair ?",o:["Sinon MPLS ne fonctionne pas : PHP sur les adresses IP des interfaces physiques","Pour chiffrer la session","Parce que BGP refuse les adresses physiques","Pour économiser des labels"],e:"D'où neighbor 2.2.2.2 update-source Loopback 0."},
-{q:"Quelle commande autorise l'envoi des communautés (dont les RT) au voisin ?",o:["neighbor 2.2.2.2 send-community both","neighbor 2.2.2.2 activate","route-target both 13:13","redistribute bgp 100"],e:"Les RT sont des communautés étendues : il faut les transmettre."},
-{q:"Dans redistribute bgp 100 metric 2, pourquoi la métrique 2 ?",n:2,t:0,e:"Il faut traverser 2 routeurs PE pour changer de VRF ; une valeur précise est souvent impossible."},
-{tf:false,q:"Vrai ou faux : un VPN MPLS chiffre les données pour garantir leur confidentialité.",e:"Aucun chiffrement : sans erreur de configuration, un VPN ne peut pas joindre un autre VPN. Pour chiffrer, on ajoute IPsec."},
+{ek:"pece",q:"Quel routeur appartient au cœur de l'opérateur et ignore tout des VPN ?",o:["P (Provider)","PE (Provider Edge)","CE (Customer Edge)","ASBR (bordure d'AS)"],e:"Le P ne fait que commuter des labels ; les VPN sont gérés en bordure, par les PE."},
+{ek:"pece",q:"Quel routeur appartient au client et ignore tout de MPLS ?",o:["CE","PE","P","LSR de cœur"],e:"Le CE parle un routage classique (RIP, OSPF) avec son PE, sans label."},
+{q:"Que signifie VRF ?",o:["Virtual Routing and Forwarding","Virtual Route Filtering","VPN Routing Function","Virtual Relay Forwarding"],e:"Une VRF = une table de routage et de commutation propre à un VPN."},
+{ek:"vrf",q:"Pourquoi les VRF sont-elles indispensables sur un PE ?",o:["Les clients peuvent avoir des adresses identiques","Les clients doivent tous utiliser le même IGP","Les clients doivent chiffrer leur trafic eux-mêmes","Les clients ne peuvent pas avoir de loopback"],e:"Une seule table de routage mélangerait des préfixes privés identiques → une table par client."},
+{q:"Taille d'un Route Distinguisher, en bits :",n:64,t:0,e:"Le RD est un préfixe de 64 bits accolé à chaque route IPv4 d'une VRF."},
+{ek:"vpnv4",q:"Une route VPNv4 (RD + adresse IPv4) fait combien de bits, hors masque ?",n:96,t:0,e:"RD + IPv4\n= 64 + 32\n= 96 bits"},
+{q:"À quoi sert le Route Distinguisher ?",o:["Rendre uniques des préfixes identiques","Choisir la VRF qui importe une route","Choisir le voisin BGP qui reçoit la route","Choisir le label MPLS de la route"],e:"Deux clients en 192.168.1.0/24 → deux RD différents → deux routes VPNv4 distinctes."},
+{ek:"vpnv4",q:"La VRF Red de PE1 a le RD 100:1. Comment s'écrit sa route 192.168.1.0/24 ?",o:["100:1:192.168.1.0/24","192.168.1.0/24:100:1","1:100:192.168.1.0/24","100.1.192.168.1.0/24"],e:"Une route VPNv4 s'écrit RD:préfixe/masque."},
+{ek:"rt",q:"À quoi sert le Route Target ?",o:["Décider dans quelles VRF une route est importée","Rendre unique une route dans le domaine MPLS","Désigner le PE qui doit recevoir la route","Choisir le label MPLS associé à la route"],e:"RT exporté par un PE → importé par chaque VRF qui attend ce RT."},
+{g:"rtimp",p:{},q:"PE2 a deux VRF : RED importe 1:1, BLUE importe 2:2. Une route arrive avec le RT 2:2 : dans quelle VRF est-elle importée ?",o:["BLUE","RED","Les deux","Aucune"],e:"Seule BLUE attend le RT 2:2 ; noms de VRF et RD n'interviennent pas."},
+{ek:"rt",q:"Le routeur 1 exporte la VRF FOO avec le RT 100:1 ; le routeur 2 importe le RT 100:1 dans sa VRF BAR. Que se passe-t-il ?",o:["Les routes de FOO arrivent dans BAR","Rien : les noms de VRF diffèrent","Rien : les RD des VRF diffèrent","Les routes arrivent dans toutes les VRF"],e:"Le nom de VRF est local au routeur ; seul le RT décide de l'importation."},
+{ek:"topos",q:"Topologie « mesh » : combien d'identifiants de RT suffisent ?",n:1,t:0,e:"Tous les sites se voient → un seul RT en `route-target both`."},
+{ek:"topos",q:"À quoi sert typiquement une topologie « hub and spoke » ?",o:["Diffuser une route par défaut depuis un site central","Isoler les agences les unes des autres sans site central","Remplacer MP-BGP par du routage statique entre PE","Donner à chaque agence son propre accès Internet"],e:"Les spokes importent ce qu'exporte le hub (ex. accès Internet) → tout passe par le centre."},
+{q:"Qu'est-ce que MP-BGP ?",o:["Une extension de BGP-4","Un IGP pour le cœur MPLS","Une variante chiffrée de BGP","Une version propriétaire de LDP"],e:"MP-BGP transporte d'autres familles d'adresses (IPv6, multicast, VPNv4) et les labels VPN."},
+{q:"Pourquoi le voisinage MP-BGP doit-il utiliser la loopback du pair ?",o:["Sinon le PHP casse le chemin MPLS","Sinon la session BGP n'est pas chiffrée","Sinon les RT ne sont pas transmis","Sinon le RD n'est pas reconnu"],e:"Vers une adresse d'interface physique, l'avant-dernier saut ferait un pop → le label VPN arriverait mal."},
+{q:"Quelle commande autorise l'envoi des RT au voisin MP-BGP ?",o:["`neighbor 2.2.2.2 send-community both`","`neighbor 2.2.2.2 activate`","`route-target both 13:13`","`neighbor 2.2.2.2 update-source Lo0`"],e:"Les RT sont des communautés étendues : sans `send-community`, elles ne partent pas."},
+{q:"Dans `redistribute bgp 100 metric 2`, pourquoi la métrique vaut-elle 2 ?",n:2,t:0,e:"Changer de VRF fait traverser 2 routeurs PE ; une métrique exacte est souvent impossible."},
+{tf:false,q:"Vrai ou faux : un VPN MPLS chiffre les données pour garantir leur confidentialité.",e:"Il isole les VPN mais ne chiffre rien ; pour chiffrer, on ajoute IPsec."},
 {q:"Quelle RFC décrit les BGP/MPLS IP VPN ?",o:["RFC 4364","RFC 3031","RFC 5036","RFC 4301"],e:"3031 = architecture MPLS, 5036 = LDP, 4301 = IPsec."},
-{q:"Commande qui affiche les routes BGP VPNv4 :",o:["show bgp vpnv4 unicast all","show ip route","show mpls ip binding","show ip vrf"],e:"Pour les labels MP-BGP : show ip bgp vpnv4 all labels."}]},
+{q:"Quelle commande affiche les routes BGP VPNv4 ?",o:["`show bgp vpnv4 unicast all`","`show ip route vrf red`","`show mpls ip binding`","`show ip bgp summary`"],e:"`show ip route vrf red` montre seulement la table d'une VRF, pas les routes VPNv4."}]},
 {id:"tp4",code:"TP4",name:"Configurer un VPN MPLS",alt:"Boss · Red, Blue et le cœur 100",boss:1,
 lesson:[
-["Préliminaires","Interfaces et loopbacks (1.1.1.1 sur PE1, 2.2.2.2 sur PE2), OSPF dans le réseau opérateur en annonçant les loopbacks, puis ip cef, mpls ldp router-id loopback0 force et mpls ip. Côté client : RIP ou OSPF sur les CE."],
-["VRF et liaison PE-CE","ip vrf red, puis sur l'interface vers le CE : ip vrf forwarding red avant l'adresse IP. RIPv2 sur le PE : address-family ipv4 vrf red. Les routes apprises vont dans la table de la VRF (show ip route vrf red)."],
-["RD, RT, MP-BGP","rd et route-target export/import dans ip vrf. router bgp 100, neighbor en remote-as 100 avec update-source Loopback 0, address-family vpnv4, activate et send-community both."],
-["Redistribution","Dans BGP : address-family ipv4 vrf red + redistribute rip. Dans RIP : address-family ipv4 vrf red + redistribute bgp 100 metric 2."],
-["Accès Internet","VRF internet (rd 0.0.0.0:1, export 100:100, import 1:100), import 100:100 dans les VRF clients, ip route vrf internet 0.0.0.0 0.0.0.0 8.8.8.8, puis redistribute static et default-information originate dans BGP."]],
+["Préliminaires","Interfaces et loopbacks (1.1.1.1 sur PE1, 2.2.2.2 sur PE2), OSPF dans le réseau opérateur en annonçant les loopbacks, puis `ip cef`, `mpls ldp router-id loopback0 force` et `mpls ip`. Côté client : RIP ou OSPF sur les CE."],
+["VRF et liaison PE-CE","`ip vrf red`, puis sur l'interface vers le CE : `ip vrf forwarding red` avant l'adresse IP. RIPv2 sur le PE : `address-family ipv4 vrf red`. Les routes apprises vont dans la table de la VRF (`show ip route vrf red`)."],
+["RD, RT, MP-BGP","`rd` et `route-target export/import` dans `ip vrf`. `router bgp 100`, voisin en `remote-as 100` avec `update-source Loopback 0`, `address-family vpnv4`, `activate` et `send-community both`."],
+["Redistribution","Dans BGP : `address-family ipv4 vrf red` + `redistribute rip`. Dans RIP : `address-family ipv4 vrf red` + `redistribute bgp 100 metric 2`."],
+["Accès Internet","VRF internet (`rd 0.0.0.0:1`, export 100:100, import 1:100), import 100:100 dans les VRF clients, `ip route vrf internet 0.0.0.0 0.0.0.0 8.8.8.8`, puis `redistribute static` et `default-information originate` dans BGP."]],
 qs:[
-{q:"Dans la commande redistribute bgp 100 metric 2, que désigne 100 ?",o:["Le numéro d'AS de l'opérateur (router bgp 100)","La métrique RIP","Le numéro de la VRF","Le Route Target"],e:"Le processus BGP de l'opérateur est router bgp 100 ; la métrique est le 2."},
-{q:"Dans une démonstration VPN MPLS où les clients utilisent RIPv2, quel IGP tourne typiquement dans le cœur de l'opérateur ?",o:["OSPF","BGP","LDP","Aucun, MPLS suffit"],e:"Un IGP (ici OSPF) est indispensable dans le cœur : il annonce les loopbacks des PE et sert à construire les labels."},
-{q:"Pourquoi annoncer les loopbacks dans l'OSPF de l'opérateur ?",o:["Elles servent à établir les voisinages MP-BGP","Elles servent d'adresses aux PC","Pour que les CE les connaissent","Pour activer CEF"],e:"Les sessions iBGP s'appuient sur les loopbacks des PE."},
-{q:"Commande globale qui fixe l'identifiant LDP sur la loopback :",o:["mpls ldp router-id loopback0 force","mpls ip","ip cef","router-id 1.1.1.1"],e:"mpls ip s'applique ensuite sur l'interface vers l'autre PE."},
-{q:"Quelle commande d'interface rattache une interface d'un PE à une VRF ?",o:["ip vrf forwarding <nom_VRF>","ip vrf <nom_VRF>","vrf import <nom_VRF>","mpls vrf <nom_VRF>"],e:"ip vrf <nom> se tape en configuration globale pour créer la VRF."},
-{q:"Quelle est la portée du nom d'une VRF ?",o:["Locale au routeur","Globale à tout l'AS","Transmise dans MP-BGP","Identique au RD"],e:"C'est pour cela que FOO et BAR peuvent échanger des routes grâce au RT."},
-{q:"Où sont inscrites les routes RIP apprises par un PE sur une interface de la VRF red ?",o:["Dans la table de la VRF red (show ip route vrf red)","Dans la table de routage globale","Dans la LFIB uniquement","Nulle part"],e:"show ip route seul ne les affiche pas."},
-{q:"Côté PE, comment configure-t-on RIPv2 pour une VRF ?",o:["router rip, version 2, address-family ipv4 vrf <nom>, network …","router rip vrf <nom>","ip rip vrf <nom>","Inutile : le CE suffit"],e:"Les CE, eux, ont une configuration RIPv2 classique."},
-{q:"Pour le VPN red : PE1 exporte 1:1 et importe 3:3. Que doit faire PE2 ?",o:["Exporter 3:3 et importer 1:1","Exporter 1:1 et importer 3:3","Exporter et importer 1:1","Ne rien configurer"],e:"Chaque VRF importe ce que l'autre exporte."},
-{q:"Commande qui exporte et importe le même RT en une ligne :",o:["route-target both 13:13","route-target all 13:13","rd both 13:13","route-target export-import 13:13"],e:"Pratique dans une topologie mesh."},
-{q:"Quelle commande, dans router bgp 100, ouvre le contexte d'échange des routes VPNv4 ?",o:["address-family vpnv4","address-family ipv4 vrf red","address-family ipv6","neighbor vpnv4"],e:"On y active le voisin et on autorise les communautés."},
-{q:"Comment exporte-t-on les routes RIP de la VRF red dans BGP ?",o:["router bgp 100 → address-family ipv4 vrf red → redistribute rip","router rip → redistribute bgp 100","ip vrf red → redistribute rip","router bgp 100 → network 0.0.0.0"],e:"Dans l'autre sens : router rip → address-family ipv4 vrf red → redistribute bgp 100 metric 2."},
-{q:"Commande pour voir les labels fournis dans les updates MP-BGP :",o:["show ip bgp vpnv4 all labels","show mpls forwarding-table","show ip route vrf red","show mpls ldp neighbor"],e:"On peut préciser vrf <nom> au lieu de all."},
-{q:"Une VRF internet est configurée avec rd 0.0.0.0:1, route-target export 100:100 et route-target import 1:100. Avec quel RT ses routes sont-elles annoncées ?",o:["100:100","1:100","0.0.0.0:1","8.8.8.8:1"],e:"Les routes sont annoncées avec le RT d'export ; 0.0.0.0:1 est le RD, pas un RT."},
-{q:"La VRF internet exporte ses routes avec le RT 100:100. Que faut-il ajouter dans les VRF clients de tous les PE pour recevoir la route Internet ?",o:["route-target import 100:100","route-target export 100:100","rd 100:100","ip route 0.0.0.0 0.0.0.0 8.8.8.8"],e:"La VRF internet exporte ses routes avec le RT 100:100."},
-{q:"Quelles commandes redistribuent la route par défaut statique dans BGP (address-family ipv4 vrf internet) ?",o:["redistribute static et default-information originate","redistribute rip et network 0.0.0.0","redistribute connected seulement","default-route both"],e:"La route par défaut doit ensuite apparaître dans la VRF customer de PE2 et chez tous les CE."},
-{tf:true,q:"Vrai ou faux : deux clients d'un même VPN MPLS opérateur peuvent utiliser exactement les mêmes préfixes, par exemple 192.168.1.0/24.",e:"C'est accepté grâce aux VRF (tables séparées) et aux RD (routes VPNv4 uniques)."}]},
+{q:"Dans la commande `redistribute bgp 100 metric 2`, que désigne 100 ?",o:["Le numéro d'AS de l'opérateur","La métrique RIP des routes","Le numéro de la VRF cliente","Le Route Target des routes"],e:"`router bgp 100` : 100 est l'AS ; la métrique est le 2 en fin de ligne."},
+{q:"Des clients utilisent RIPv2 avec leur PE. Quel IGP tourne typiquement dans le cœur de l'opérateur ?",o:["OSPF","BGP","LDP","Aucun"],e:"Il faut un IGP dans le cœur pour joindre les loopbacks des PE et construire les labels."},
+{q:"Pourquoi annoncer les loopbacks des PE dans l'IGP de l'opérateur ?",o:["Elles portent les sessions MP-BGP","Elles servent d'adresses aux clients","Elles portent les VRF des clients","Elles remplacent le Route Target"],e:"Les sessions iBGP s'établissent entre loopbacks → elles doivent être joignables."},
+{q:"Quelle commande globale fixe l'identifiant LDP sur la loopback ?",o:["`mpls ldp router-id loopback0 force`","`mpls label router-id loopback0 force`","`mpls ip router-id loopback0 force`","`mpls ldp discovery loopback0 force`"],e:"`force` impose immédiatement la loopback comme identifiant ; `mpls ip` vient ensuite sur les interfaces."},
+{q:"Quelle commande d'interface rattache une interface d'un PE à une VRF ?",o:["`ip vrf forwarding <nom>`","`ip vrf <nom>`","`vrf import <nom>`","`mpls vrf <nom>`"],e:"`ip vrf <nom>` crée la VRF en configuration globale ; `ip vrf forwarding` l'attache à l'interface."},
+{tf:false,q:"Vrai ou faux : on peut configurer l'adresse IP d'une interface puis la rattacher à une VRF sans rien perdre.",e:"`ip vrf forwarding` efface l'adresse IP existante → on rattache d'abord, puis on readresse."},
+{q:"Quelle est la portée du nom d'une VRF ?",o:["Locale au routeur","Globale à tout l'AS","Transmise par MP-BGP","Égale à son RD"],e:"Le nom ne voyage pas ; seuls RD et RT sont échangés entre PE."},
+{q:"Le PE apprend en RIP des routes sur une interface de la VRF red. Où sont-elles inscrites ?",o:["Dans la table de la VRF red","Dans la table de routage globale","Dans la LFIB uniquement","Dans la table de BGP uniquement"],e:"`show ip route` ne les montre pas ; il faut `show ip route vrf red`."},
+{q:"Côté PE, comment configure-t-on RIPv2 pour une VRF ?",o:["`address-family ipv4 vrf <nom>` dans `router rip`","`router rip vrf <nom>` en configuration globale","`ip rip vrf <nom>` sur l'interface vers le CE","Rien : la configuration RIP du CE suffit"],e:"Un seul processus RIP, avec un contexte `address-family` par VRF."},
+{ek:"rt",q:"Pour le VPN red, PE1 exporte 1:1 et importe 3:3. Que doit faire PE2 ?",o:["Exporter 3:3 et importer 1:1","Exporter 1:1 et importer 3:3","Exporter et importer 1:1","Exporter et importer 3:3"],e:"Chaque côté importe ce que l'autre exporte."},
+{q:"Quelle commande exporte et importe le même RT en une ligne ?",o:["`route-target both 13:13`","`route-target all 13:13`","`rd both 13:13`","`route-target 13:13 13:13`"],e:"`both` = `export` + `import` du même RT, pratique en topologie mesh."},
+{q:"Dans `router bgp 100`, quelle commande ouvre le contexte des routes VPNv4 ?",o:["`address-family vpnv4`","`address-family ipv4 vrf red`","`address-family ipv6 unicast`","`neighbor 2.2.2.2 vpnv4`"],e:"C'est là qu'on active le voisin et qu'on autorise les communautés."},
+{q:"Comment exporte-t-on les routes RIP de la VRF red vers BGP ?",o:["`redistribute rip` dans l'`address-family ipv4 vrf red` de BGP","`redistribute bgp 100` dans l'`address-family ipv4 vrf red` de RIP","`redistribute rip` dans la configuration `ip vrf red`","`network 0.0.0.0` dans l'`address-family vpnv4` de BGP"],e:"Sens RIP → BGP dans BGP ; sens BGP → RIP dans RIP (`redistribute bgp 100 metric 2`)."},
+{q:"Quelle commande montre les labels annoncés dans les updates MP-BGP ?",o:["`show ip bgp vpnv4 all labels`","`show mpls forwarding-table`","`show ip route vrf red`","`show mpls ldp bindings`"],e:"Les labels VPN viennent de MP-BGP, pas de LDP."},
+{q:"Une VRF internet a `rd 0.0.0.0:1`, `route-target export 100:100` et `route-target import 1:100`. Avec quel RT ses routes sont-elles annoncées ?",o:["100:100","1:100","0.0.0.0:1","8.8.8.8:1"],e:"On annonce avec le RT d'export ; 0.0.0.0:1 est un RD, pas un RT."},
+{q:"La VRF internet exporte ses routes avec le RT 100:100. Que faut-il ajouter dans les VRF clientes de tous les PE ?",o:["`route-target import 100:100`","`route-target export 100:100`","`rd 100:100`","`ip route 0.0.0.0 0.0.0.0 8.8.8.8`"],e:"Pour recevoir une route, une VRF doit importer le RT avec lequel elle est exportée."},
+{q:"Quelles commandes redistribuent la route par défaut statique dans BGP ?",o:["`redistribute static` et `default-information originate`","`redistribute rip` et `default-information originate`","`redistribute static` et `network 0.0.0.0`","`redistribute connected` et `network 0.0.0.0`"],e:"Une route par défaut n'est redistribuée que si `default-information originate` l'autorise."},
+{tf:true,q:"Vrai ou faux : deux clients d'un même opérateur VPN MPLS peuvent utiliser exactement les mêmes préfixes, par exemple 192.168.1.0/24.",e:"VRF séparées + RD différents → routes VPNv4 distinctes."}]},
 /* ================= HOMOMORPHE ================= */
 {id:"he",code:"HE",name:"Le chiffrement homomorphe",alt:"Cyber · Calculer sans voir",boss:0,
 lesson:[
@@ -492,23 +589,23 @@ lesson:[
 ["PHE et FHE","Partiellement homomorphe (PHE) : additif OU multiplicatif. RSA est multiplicatif ; ElGamal (variante exponentielle) et Paillier sont additifs ; XOR et AES ne sont pas homomorphes. Totalement homomorphe (FHE) : les deux ; premier schéma en 2009 (thèse de Craig Gentry, réseaux euclidiens), encore coûteux."],
 ["Usages","Machine learning : l'inférence chiffrée (modèle en clair dans le cloud, données du client chiffrées) est bien plus réaliste que l'entraînement chiffré. Vote électronique : additionner les votes chiffrés avant de déchiffrer (Belenios utilise ElGamal)."]],
 qs:[
-{q:"Quel est l'objectif principal du chiffrement homomorphe ?",o:["Permettre à un calculateur non sûr de calculer sur des données chiffrées sans jamais les déchiffrer","Accélérer TLS","Remplacer les signatures numériques","Compresser les données"],e:"On étend la zone de confiance au calcul lui-même, pas seulement à la transmission."},
-{q:"Pourquoi TLS ou SSH ne suffisent-ils pas quand on déporte un calcul dans le cloud ?",o:["Ils protègent le canal, mais les données sont déchiffrées et stockées en clair sur le calculateur","Ils n'assurent pas l'intégrité","Ils sont trop lents","Ils ne fonctionnent pas sur Internet"],e:"Le calculateur hors de la zone de confiance peut être attaqué : vol, divulgation, rançon."},
-{q:"Quelle égalité traduit la propriété recherchée ?",o:["f(Enc(d1), Enc(d2)) = Enc(f(d1, d2))","Dec(Enc(d)) = d","Enc(d1) = Enc(d2)","f(d1, d2) = Dec(d1) + Dec(d2)"],e:"Enc et f doivent commuter : calculer sur les chiffrés donne le chiffré du résultat."},
-{q:"Définition d'un homomorphisme de (E, ⊕) dans (F, ⊗) :",o:["Une application f telle que f(x ⊕ y) = f(x) ⊗ f(y) pour tous x, y de E","Une application bijective de E dans F","Une application telle que f(x) = x","Une fonction de chiffrement symétrique"],e:"Il transporte la loi de E sur la loi de F."},
-{q:"La fonction ln est un morphisme…",o:["de (ℝ₊*, ×) dans (ℝ, +)","de (ℝ, +) dans (ℝ₊*, ×)","de (ℝ, +) dans (ℝ, +)","de (ℝ, ×) dans (ℝ, ×)"],e:"ln(x × y) = ln x + ln y."},
+{ek:"trust",q:"Quel est l'objectif principal du chiffrement homomorphe ?",o:["Calculer sur des données sans les déchiffrer","Chiffrer des données sans connaître la clé","Transmettre des données sans aucun chiffrement","Déchiffrer des données sans la clé privée"],e:"Le serveur ne voit que des chiffrés → la zone de confiance s'étend au calcul."},
+{ek:"trust",q:"Pourquoi TLS ou SSH ne suffisent-ils pas quand on déporte un calcul dans le cloud ?",o:["Le calculateur voit les données en clair","Le canal n'est protégé qu'en intégrité","Les clés sont partagées avec le cloud","Le chiffrement casse le calcul"],e:"TLS protège le trajet, pas le serveur : il déchiffre pour calculer → données exposées en cas d'attaque."},
+{q:"Quelle égalité traduit la propriété homomorphe recherchée ?",o:["f(Enc(d1), Enc(d2)) = Enc(f(d1, d2))","Dec(f(d1, d2)) = f(Dec(d1), Dec(d2))","Enc(f(d1, d2)) = f(d1, d2)","f(Enc(d1), Enc(d2)) = f(d1, d2)"],e:"Calculer sur les chiffrés donne le chiffré du résultat : Enc et f commutent."},
+{q:"Quand une application f de (E, ⊕) dans (F, ⊗) est-elle un homomorphisme ?",o:["Si f(x ⊕ y) = f(x) ⊗ f(y)","Si f(x ⊗ y) = f(x) ⊕ f(y)","Si f(x ⊕ y) = f(x ⊕ y) ⊗ f(y)","Si f(x) ⊕ f(y) = x ⊗ y"],e:"f transporte la loi de départ ⊕ sur la loi d'arrivée ⊗."},
+{q:"La fonction ln est un morphisme…",o:["de (ℝ₊*, ×) dans (ℝ, +)","de (ℝ, +) dans (ℝ₊*, ×)","de (ℝ, +) dans (ℝ, +)","de (ℝ₊*, +) dans (ℝ, ×)"],e:"ln(x × y) = ln x + ln y."},
 {q:"La fonction exp est un morphisme…",o:["de (ℝ, +) dans (ℝ₊*, ×)","de (ℝ₊*, ×) dans (ℝ, +)","de (ℝ, ×) dans (ℝ, +)","de (ℝ, +) dans (ℝ, +)"],e:"exp(x + y) = exp x × exp y."},
-{q:"f(x) = a·x sur ℝ (a ≠ 0, a ≠ 1) est :",o:["un homomorphisme additif, mais pas multiplicatif","un homomorphisme multiplicatif, mais pas additif","les deux","ni l'un ni l'autre"],e:"a(x + y) = ax + ay, mais a(xy) = a²xy seulement si a vaut 0 ou 1."},
-{q:"Un chiffrement partiellement homomorphe (PHE) est…",o:["homomorphe additivement OU multiplicativement","homomorphe additivement ET multiplicativement","non homomorphe","symétrique uniquement"],e:"Les deux à la fois : c'est le FHE."},
-{q:"RSA est homomorphe…",o:["multiplicativement, mais pas additivement","additivement, mais pas multiplicativement","les deux","ni l'un ni l'autre"],e:"c1 × c2 = m1^e × m2^e = (m1 m2)^e mod n = Enc(m1 m2)."},
-{q:"Quels chiffrements ne sont homomorphes ni additivement ni multiplicativement ?",o:["Le chiffrement par XOR et AES","RSA et Paillier","ElGamal et Paillier","RSA et ElGamal"],e:"Ni additivement ni multiplicativement."},
-{q:"Quels cryptosystèmes sont présentés comme additivement homomorphes ?",o:["ElGamal et Paillier","RSA et AES","AES et XOR","RSA seul"],e:"Pour ElGamal, c'est la variante qui chiffre g^m (ElGamal exponentiel) qui est additive."},
-{g:"rsa",p:{},q:"RSA jouet : n = 33, e = 3. Enc(2) = 8 et Enc(3) = 27. Combien vaut 8 × 27 mod 33 ?",n:18,t:0,e:"216 mod 33 = 18, et Enc(6) = 6³ mod 33 = 216 mod 33 = 18 : le produit des chiffrés est le chiffré du produit."},
-{q:"Qu'est-ce qu'un chiffrement totalement homomorphe (FHE) ?",o:["Un chiffrement homomorphe additivement et multiplicativement","Un chiffrement sans clé","Un chiffrement post-quantique","Un chiffrement homomorphe seulement pour l'addition"],e:"On peut alors évaluer n'importe quel calcul sur les chiffrés."},
-{q:"En quelle année le premier schéma FHE a-t-il été proposé (thèse de Craig Gentry) ?",n:2009,t:0,e:"Il repose sur la théorie des réseaux euclidiens ; il reste complexe à mettre en œuvre."},
-{q:"Sur quelle théorie repose le premier schéma FHE ?",o:["Les réseaux euclidiens","Les courbes elliptiques","La factorisation des entiers","Le logarithme discret"],e:"Les travaux actuels optimisent ces schémas, parfois avec des restrictions (entiers uniquement)."},
-{q:"En machine learning, qu'est-ce qui est le plus réaliste aujourd'hui ?",o:["L'inférence chiffrée","L'entraînement chiffré","Le chiffrement du modèle lui-même","Le partage des données en clair"],e:"L'inférence chiffrée est beaucoup moins coûteuse que l'entraînement chiffré."},
-{tf:false,q:"Vrai ou faux : pour l'inférence sur données chiffrées, le modèle doit lui aussi être chiffré.",e:"Le modèle est entraîné chez son propriétaire et déployé en clair : la confidentialité des données suffit."}]},
+{q:"Sur ℝ, que vaut f(x) = a·x (avec a ≠ 0 et a ≠ 1) ?",o:["Additif mais pas multiplicatif","Multiplicatif mais pas additif","Additif et multiplicatif","Ni additif ni multiplicatif"],e:"a(x + y) = ax + ay, mais a(xy) ≠ (ax)(ay) = a²xy dès que a ≠ 0 et a ≠ 1."},
+{ek:"phe",q:"Qu'est-ce qu'un chiffrement partiellement homomorphe (PHE) ?",o:["Homomorphe pour + OU pour ×","Homomorphe pour + ET pour ×","Homomorphe pour aucune loi","Homomorphe pour ⊕ uniquement"],e:"Une seule opération est possible sur les chiffrés ; les deux = FHE."},
+{ek:"phe",q:"RSA est homomorphe…",o:["Multiplicativement seulement","Additivement seulement","Additivement et multiplicativement","Ni additivement ni multiplicativement"],e:"Enc(m1) × Enc(m2) = m1ᵉ × m2ᵉ = (m1m2)ᵉ mod n = Enc(m1 × m2)."},
+{ek:"phe",q:"Quels chiffrements ne sont homomorphes ni additivement ni multiplicativement ?",o:["XOR et AES","RSA et Paillier","ElGamal et RSA","Paillier et AES"],e:"Leurs opérations mélangent les bits sans structure algébrique exploitable sur les chiffrés."},
+{ek:"phe",q:"Quels cryptosystèmes sont présentés comme additivement homomorphes ?",o:["ElGamal et Paillier","RSA et Paillier","RSA et AES","AES et ElGamal"],e:"Pour ElGamal, c'est la variante qui chiffre gᵐ (ElGamal exponentiel) qui additionne."},
+{g:"rsa",p:{},q:"RSA jouet : n = 33, e = 3. Enc(2) = 8 et Enc(3) = 27. Combien vaut 8 × 27 mod 33 ?",n:18,t:0,e:"Le produit des chiffrés est le chiffré du produit.\n8 × 27 = 216\n216 = 6 × 33 + 18\n216 mod 33 = 18 = Enc(6)"},
+{q:"Qu'est-ce qu'un chiffrement totalement homomorphe (FHE) ?",o:["Homomorphe pour + ET pour ×","Homomorphe pour + OU pour ×","Homomorphe sans clé publique","Homomorphe et post-quantique"],e:"Avec + et ×, on peut évaluer n'importe quel circuit de calcul sur les chiffrés."},
+{q:"En quelle année le premier schéma FHE a-t-il été proposé, dans la thèse de Craig Gentry ?",n:2009,t:0,e:"Thèse de 2009, fondée sur les réseaux euclidiens."},
+{q:"Sur quelle théorie repose le premier schéma FHE ?",o:["Les réseaux euclidiens","Les courbes elliptiques","La factorisation des entiers","Le logarithme discret"],e:"Les réseaux euclidiens permettent de « rafraîchir » le bruit des chiffrés."},
+{q:"En machine learning, qu'est-ce qui est le plus réaliste aujourd'hui ?",o:["L'inférence chiffrée","L'entraînement chiffré","Le modèle chiffré","L'export chiffré"],e:"Une inférence = peu d'opérations ; un entraînement en demande des milliards → trop coûteux chiffré."},
+{tf:false,q:"Vrai ou faux : pour l'inférence sur données chiffrées, le modèle doit lui aussi être chiffré.",e:"Seules les données du client sont confidentielles ; le modèle peut rester en clair."}]},
 {id:"tdhe",code:"TD HE",name:"Preuves et vote électronique",alt:"Boss · Le dépouillement aveugle",boss:1,
 lesson:[
 ["Preuve RSA","Clé publique (n, e). c1 = m1^e mod n, c2 = m2^e mod n. c1 × c2 = (m1 × m2)^e mod n = Enc(m1 × m2) : homomorphie multiplicative. Rien de tel pour l'addition."],
@@ -517,22 +614,22 @@ lesson:[
 ["Vote : modélisation","n électeurs ; v_i = 0 ou 1 (référendum). Avec p > 2 candidats : v_ij = 1 si l'électeur i vote pour j. L'organisateur génère une clé publique (chiffrer les votes) et une clé privée (dépouillement)."],
 ["Vote homomorphe","Vote simple : le dépouilleur déchiffre chaque vote, il connaît tout (perte du secret de l'isoloir). Solution : additionner les votes chiffrés avant de déchiffrer : Σ Enc(v_i) = Enc(Σ v_i). Personne ne voit les votes individuels et le calcul peut être externalisé."]],
 qs:[
-{q:"RSA, clé publique (n, e) : à quoi est égal c1 × c2 mod n ?",o:["(m1 × m2)^e mod n","(m1 + m2)^e mod n","m1^e + m2^e mod n","(m1 × m2)^d mod n"],e:"m1^e × m2^e = (m1 m2)^e : c'est le chiffré du produit."},
-{q:"ElGamal : comment calcule-t-on la clé publique h ?",o:["h = g^x mod p, avec x la clé secrète","h = x^g mod p","h = g × x mod p","h = p − x"],e:"La clé publique est (p, g, h)."},
-{q:"ElGamal : le chiffré de M avec l'aléa k est le couple…",o:["(g^k mod p, M·h^k mod p)","(h^k mod p, M·g^k mod p)","(M^k mod p, g^k mod p)","(g^M mod p, h^k mod p)"],e:"C1 = g^k, C2 = M·h^k."},
-{q:"Le produit de deux chiffrés ElGamal (composante par composante) chiffre…",o:["M1 × M2 avec l'aléa k1 + k2","M1 + M2 avec l'aléa k1 × k2","M1 + M2 avec l'aléa k1 + k2","rien d'exploitable"],e:"(g^(k1+k2), M1 M2 h^(k1+k2)). Si M = g^m, on obtient g^(m1+m2) : homomorphie additive."},
-{g:"elgh",p:{},q:"ElGamal jouet : p = 23, g = 5, x = 6. Calcule h = g^x mod p.",n:8,t:0,e:"5^6 = 15625 ; 15625 mod 23 = 8."},
-{q:"Référendum : quelle valeur peut prendre la variable v_i d'un électeur ?",o:["0 ou 1","Le nom du candidat","Un nombre quelconque","−1, 0 ou 1"],e:"Avec p candidats, on utilise p variables v_ij valant 0 ou 1."},
-{q:"Élection à 4 candidats et 1000 électeurs : combien de variables v_ij au total ?",n:4000,t:0,e:"Chaque électeur i a p = 4 variables : 1000 × 4 = 4000."},
-{q:"Quelle clé l'électeur utilise-t-il pour chiffrer son vote ?",o:["La clé publique fournie par l'organisateur","La clé privée de l'organisateur","Sa propre clé privée","Aucune"],e:"La clé privée ne sert qu'au dépouillement."},
-{q:"Principal problème du vote électronique « simple » (déchiffrement de chaque vote) ?",o:["L'opérateur de dépouillement connaît tous les votes : perte du secret de l'isoloir","Les votes ne sont pas transmis","Le résultat est faux","Les électeurs ne peuvent pas voter"],e:"En cas d'attaque du calculateur, un pirate peut aussi connaître les votes."},
-{q:"Que faut-il faire pour préserver le secret du vote ?",o:["Additionner les votes chiffrés avant de déchiffrer","Déchiffrer chaque vote puis les additionner","Chiffrer avec AES","Publier tous les votes"],e:"Il faut un algorithme au moins additivement homomorphe."},
-{q:"Quelle égalité utilise-t-on au dépouillement homomorphe ?",o:["Σ Enc(v_i) = Enc(Σ v_i)","Enc(v_i) = v_i","Dec(Σ v_i) = Σ Enc(v_i)","Π v_i = Enc(1)"],e:"La loi « Σ » sur les chiffrés est concrètement un produit pour ElGamal exponentiel."},
-{g:"elgprod",p:{},q:"ElGamal jouet, p = 23 : Enc(M1) chiffre M1 = 4 et Enc(M2) chiffre M2 = 6 avec la même clé. Quel message chiffre le produit composante par composante ? (mod 23)",n:1,t:0,e:"Le produit chiffre M1 × M2 = 24 ≡ 1 (mod 23) : ElGamal de base est homomorphe multiplicativement sur les messages."},
-{g:"vote",p:{},q:"5 électeurs votent 1, 0, 1, 1, 0. Que donne le déchiffrement de la somme homomorphe ?",n:3,t:0,e:"On obtient directement le nombre de OUI, sans voir aucun bulletin."},
-{q:"Quel logiciel de vote électronique utilise le chiffrement homomorphe, et avec quel algorithme ?",o:["Belenios, ElGamal","Belenios, RSA","Helios, AES","Belenios, Paillier"],e:"Belenios s'appuie sur ElGamal."},
-{q:"Autre avantage du vote homomorphe :",o:["On peut déporter les calculs dans le cloud","On n'a plus besoin de clé privée","Le vote devient anonyme sans chiffrement","Le résultat est connu avant le vote"],e:"Le calculateur ne voit que des chiffrés."},
-{tf:false,q:"Vrai ou faux : RSA convient au dépouillement homomorphe d'un référendum.",e:"RSA n'est homomorphe que multiplicativement ; il faut une homomorphie additive."}]},
+{q:"RSA, clé publique (n, e) : à quoi est égal c1 × c2 mod n ?",o:["(m1 × m2)ᵉ mod n","(m1 + m2)ᵉ mod n","m1ᵉ + m2ᵉ mod n","(m1 × m2)ᵈ mod n"],e:"c1 × c2 = m1ᵉ × m2ᵉ = (m1 m2)ᵉ : c'est le chiffré du produit."},
+{q:"ElGamal : comment calcule-t-on la clé publique h ?",o:["h = gˣ mod p","h = xᵍ mod p","h = g × x mod p","h = pˣ mod g"],e:"x reste secret ; retrouver x à partir de h = gˣ est le problème du logarithme discret."},
+{q:"ElGamal : quel couple chiffre M avec l'aléa k ?",o:["(gᵏ mod p, M·hᵏ mod p)","(hᵏ mod p, M·gᵏ mod p)","(Mᵏ mod p, gᵏ mod p)","(gᴹ mod p, hᵏ mod p)"],e:"C1 = gᵏ transporte l'aléa ; C2 masque M avec hᵏ, que seul le détenteur de x sait retirer."},
+{q:"Que chiffre le produit, composante par composante, de deux chiffrés ElGamal ?",o:["M1 × M2 avec l'aléa k1 + k2","M1 + M2 avec l'aléa k1 × k2","M1 + M2 avec l'aléa k1 + k2","M1 × M2 avec l'aléa k1 × k2"],e:"gᵏ¹·gᵏ² = gᵏ¹⁺ᵏ² et M1hᵏ¹·M2hᵏ² = M1M2·hᵏ¹⁺ᵏ²."},
+{g:"elgh",p:{},q:"ElGamal jouet : p = 23, g = 5, x = 6. Calcule h = g^x mod p.",n:8,t:0,e:"h = gˣ mod p\n5² = 25 ≡ 2\n5⁴ ≡ 2² = 4\n5⁶ ≡ 4 × 2 = 8"},
+{g:"elgprod",p:{},q:"ElGamal jouet, p = 23 : Enc(M1) chiffre M1 = 4 et Enc(M2) chiffre M2 = 6 avec la même clé. Quel message chiffre leur produit composante par composante ? (mod 23)",n:1,t:0,e:"Le produit chiffre M1 × M2 mod p.\n4 × 6 = 24\n24 mod 23 = 1"},
+{q:"Référendum : quelles valeurs peut prendre la variable v_i d'un électeur ?",o:["0 ou 1","1 ou 2","−1 ou 1","0, 1 ou 2"],e:"1 = OUI, 0 = NON : la somme des v_i compte directement les OUI."},
+{q:"Élection à 4 candidats et 1000 électeurs : combien de variables v_ij au total ?",n:4000,t:0,e:"Une variable par électeur et par candidat.\n1000 × 4 = 4000"},
+{q:"Quelle clé l'électeur utilise-t-il pour chiffrer son vote ?",o:["La clé publique de l'organisateur","La clé privée de l'organisateur","La clé privée de l'électeur","La clé publique de l'électeur"],e:"Tout le monde peut chiffrer ; seul le dépouillement, avec la clé privée, peut déchiffrer."},
+{ek:"vote",q:"Quel est le principal problème d'un vote électronique où l'on déchiffre chaque bulletin ?",o:["Le dépouilleur connaît chaque vote","Le dépouilleur ne peut rien compter","Les électeurs voient tous les votes","Le serveur perd les votes chiffrés"],e:"Déchiffrer bulletin par bulletin → perte du secret de l'isoloir, et fuite si le serveur est piraté."},
+{ek:"vote",q:"Que faut-il faire pour préserver le secret du vote ?",o:["Additionner les chiffrés, puis déchiffrer","Déchiffrer chaque vote, puis additionner","Chiffrer chaque vote en AES, puis publier","Publier les votes, puis les additionner"],e:"Seul le total est déchiffré → aucun bulletin individuel n'est jamais vu."},
+{ek:"vote",q:"Quelle égalité utilise-t-on au dépouillement homomorphe ?",o:["Σ Enc(vᵢ) = Enc(Σ vᵢ)","Σ Dec(vᵢ) = Enc(Σ vᵢ)","Dec(Σ vᵢ) = Σ Enc(vᵢ)","Π Enc(vᵢ) = Σ Dec(vᵢ)"],e:"La « somme » des chiffrés est, concrètement, leur produit pour ElGamal exponentiel."},
+{g:"vote",p:{},q:"5 électeurs votent 1, 0, 1, 1, 0. Que donne le déchiffrement de la somme homomorphe ?",n:3,t:0,e:"Le déchiffrement de la somme donne le nombre de OUI.\n1 + 0 + 1 + 1 + 0 = 3"},
+{q:"Quel logiciel de vote utilise le chiffrement homomorphe, et avec quel algorithme ?",o:["Belenios, avec ElGamal","Belenios, avec RSA","Belenios, avec AES","Belenios, avec Paillier"],e:"Belenios s'appuie sur ElGamal (variante additive)."},
+{q:"Quel autre avantage apporte le vote homomorphe ?",o:["Le comptage peut être fait dans le cloud","Le comptage peut se passer de clé privée","Le comptage peut se faire sans chiffrement","Le comptage peut commencer avant le vote"],e:"Le calculateur ne manipule que des chiffrés → on peut l'externaliser sans risque."},
+{tf:false,q:"Vrai ou faux : RSA convient au dépouillement homomorphe d'un référendum.",e:"RSA ne sait que multiplier les chiffrés ; compter des votes demande d'additionner."}]},
 /* ================= IPSEC ================= */
 {id:"ipsec",code:"IPSEC",name:"VPN IPsec",alt:"Cyber · Le tunnel blindé",boss:0,
 lesson:[
@@ -543,27 +640,28 @@ lesson:[
 ["IKEv2 en deux phases","Phase 1 : canal chiffré et authentifié entre les extrémités (IKE_SA, ou ISAKMP SA). Phase 2 : négociation dans ce canal des paramètres du tunnel (CHILD_SA, ou IPsec SA). Authentification par PSK (encore permise par l'ANSSI, règle 35) ou par signature RSA."],
 ["IPsec en 5 étapes","1 trafic intéressant ; 2 IKE phase 1 (authentification des pairs, IKE SA) ; 3 IKE phase 2 (SA IPsec) ; 4 transfert chiffré ; 5 fermeture à expiration de la durée de vie. Choix des algorithmes : RGS annexe B1 de l'ANSSI, transition post-quantique par hybridation."]],
 qs:[
-{q:"Qu'est-ce qu'un VPN ?",o:["Un réseau virtuel reliant en sécurité deux réseaux distants via des réseaux non maîtrisés","Un pare-feu matériel","Un protocole de routage","Un serveur DNS sécurisé"],e:"Les deux sites communiquent comme s'ils étaient directement connectés."},
-{q:"Pour un VPN de site à site qui doit transporter du multicast (ex. OSPF), quel protocole utilise-t-on ?",o:["GRE","IPsec seul","TLS","LDP"],e:"IPsec transporte du trafic unicast ; GRE permet le multicast."},
-{q:"À quelle couche opère un VPN d'accès distant TLS ?",o:["Transport","Internet","Liaison","Application seulement"],e:"IPsec, lui, travaille au niveau de la couche Internet."},
-{q:"Pourquoi un VPN MPLS n'a-t-il pas besoin de chiffrement, contrairement à un VPN IPsec ?",o:["Il est construit dans le réseau d'un seul opérateur, dont le cœur est inaccessible aux clients","Il chiffre déjà en AES","Il n'utilise pas IP","Il passe par Internet"],e:"La protection est assurée par l'opérateur ; un VPN IPsec traverse Internet."},
+{q:"Qu'est-ce qu'un VPN ?",o:["Un réseau virtuel sûr à travers un réseau non maîtrisé","Un réseau physique dédié loué à un opérateur","Un pare-feu qui filtre le trafic entre deux sites","Un serveur qui attribue des adresses privées"],e:"Les deux sites communiquent via Internet comme s'ils étaient reliés directement."},
+{q:"Pour un VPN de site à site qui doit transporter du multicast (ex. OSPF), quel protocole utilise-t-on ?",o:["GRE","TLS","LDP","AH"],e:"IPsec ne transporte que de l'unicast ; GRE encapsule aussi le multicast."},
+{q:"À quelle couche opère un VPN d'accès distant TLS ?",o:["Transport","Internet","Liaison","Physique"],e:"TLS sécurise une connexion de transport ; IPsec, lui, travaille sur la couche Internet."},
+{q:"Pourquoi un VPN MPLS se passe-t-il de chiffrement, contrairement à un VPN IPsec ?",o:["Il reste dans le réseau d'un seul opérateur","Il chiffre déjà en AES dans le cœur MPLS","Il transporte uniquement du trafic multicast","Il utilise des adresses IP publiques uniques"],e:"Cœur opérateur inaccessible aux clients → isolation suffisante ; Internet ne l'est pas → IPsec chiffre."},
 {q:"Quelle RFC définit l'architecture IPsec ?",o:["RFC 4301","RFC 4302","RFC 4303","RFC 4364"],e:"4302 = AH, 4303 = ESP, 4364 = VPN BGP/MPLS."},
-{q:"Numéro de protocole IP de ESP :",n:50,t:0,e:"ESP = 50 (RFC 4303), AH = 51 (RFC 4302)."},
-{q:"Numéro de protocole IP de AH :",n:51,t:0,e:"Authentication Header, RFC 4302."},
-{q:"Différence essentielle entre AH et ESP :",o:["AH authentifie sans chiffrer ; ESP chiffre et authentifie","AH chiffre ; ESP authentifie seulement","AH fonctionne en couche 4","Il n'y en a aucune"],e:"Pour la confidentialité, il faut ESP."},
-{q:"Que signifie ESP ?",o:["Encapsulating Security Payload","Encrypted Secure Packet","Extended Security Protocol","Encapsulation Session Protocol"],e:"Le slide écrit « Encapsulation Security Payload » ; le nom normalisé est Encapsulating Security Payload."},
-{q:"En mode tunnel, que contient le nouveau paquet IP ?",o:["Un paquet ESP contenant le paquet IP initial sans modification","Seulement les données applicatives","Le paquet initial avec ses adresses réécrites","Un en-tête MPLS"],e:"Cette encapsulation est réalisée par le routeur d'entrée du tunnel."},
-{q:"Qu'est-ce qu'une Security Association (SA) ?",o:["L'ensemble des données de contexte d'un VPN : extrémités, mode, protocoles, algorithmes et clés","Un certificat X.509","Une règle de pare-feu","Un groupe Diffie-Hellman"],e:"Les paramètres sont fixés à la main ou négociés par IKE."},
-{q:"Quel protocole négocie les paramètres cryptographiques d'IPsec ?",o:["IKE (Internet Key Exchange)","LDP","GRE","MP-BGP"],e:"Le cours cite la RFC 5996 (IKEv2)."},
-{q:"Autre nom de la SA négociée en phase 1 d'IKEv2 :",o:["IKE_SA (ou ISAKMP SA)","CHILD_SA","IPsec SA","SPD"],e:"Les SA de phase 2, qui protègent le trafic utile, sont les CHILD_SA ou IPsec SA."},
-{q:"Rôle de la phase 2 d'IKEv2 :",o:["Négocier, dans le canal sécurisé, les paramètres de la SA du tunnel IPsec (CHILD_SA)","Authentifier les pairs","Échanger les tables de routage","Fermer le tunnel"],e:"La phase 1 crée le canal sécurisé et authentifie les pairs."},
-{tf:false,q:"Vrai ou faux : la phase 1 utilise forcément les mêmes algorithmes que la SA IPsec finale.",e:"Les algorithmes de la phase 1 ne sont pas nécessairement ceux définis finalement dans la SA IPsec."},
-{q:"Pour une authentification IPsec par signature RSA, avec quelle clé est chiffré le condensat ?",o:["La clé privée RSA de l'émetteur","La clé publique du destinataire","La clé PSK","La clé de session AES"],e:"Chiffrer avec sa clé privée, c'est signer ; le destinataire vérifie avec la clé publique."},
+{q:"Numéro de protocole IP de ESP :",n:50,t:0,e:"ESP = 50 (RFC 4303) ; AH = 51 (RFC 4302)."},
+{q:"Numéro de protocole IP de AH :",n:51,t:0,e:"AH = 51 (RFC 4302) ; ESP = 50 (RFC 4303)."},
+{q:"Quelle est la différence essentielle entre AH et ESP ?",o:["AH n'assure pas la confidentialité, ESP oui","ESP n'assure pas la confidentialité, AH oui","AH n'assure pas l'intégrité, ESP oui","ESP n'assure pas l'intégrité, AH oui"],e:"AH authentifie sans chiffrer ; pour cacher les données, il faut ESP."},
+{q:"Que signifie ESP ?",o:["Encapsulating Security Payload","Encrypted Secure Packet","Extended Security Protocol","Encapsulation Session Protocol"],e:"La charge utile est encapsulée et protégée (chiffrée et authentifiée)."},
+{ek:"modes",q:"En mode tunnel, que contient le nouveau paquet IP ?",o:["Un paquet ESP avec le paquet IP initial intact","Un paquet ESP avec les seules données utiles","Le paquet initial avec ses adresses réécrites","Le paquet initial avec un label MPLS ajouté"],e:"Le paquet d'origine entier devient la charge chiffrée → les adresses internes sont cachées."},
+{ek:"modes",tf:true,q:"Vrai ou faux : en mode transport, les adresses IP d'origine restent visibles.",e:"L'en-tête ESP s'insère après l'en-tête IP d'origine, qui reste en clair."},
+{q:"Qu'est-ce qu'une Security Association (SA) ?",o:["Le contexte d'un tunnel : extrémités, mode, algorithmes et clés","Le certificat X.509 qui authentifie chaque extrémité du tunnel","La règle de pare-feu qui autorise le trafic UDP 500 et 4500","Le groupe Diffie-Hellman commun aux deux extrémités du tunnel"],e:"Tout ce qu'il faut pour protéger un flux ; fixé à la main ou négocié par IKE."},
+{q:"Quel protocole négocie les paramètres cryptographiques d'IPsec ?",o:["IKE","LDP","GRE","BGP"],e:"IKE (Internet Key Exchange) crée les SA ; la RFC 5996 décrit IKEv2."},
+{ek:"ike",q:"Quel est l'autre nom de la SA négociée en phase 1 d'IKEv2 ?",o:["IKE_SA (ou ISAKMP SA)","CHILD_SA (ou IPsec SA)","SPD (Security Policy DB)","SAD (Security Assoc. DB)"],e:"La phase 1 protège la négociation ; la phase 2 crée les CHILD_SA qui protègent le trafic."},
+{ek:"ike",q:"Quel est le rôle de la phase 2 d'IKEv2 ?",o:["Négocier la SA du tunnel IPsec","Authentifier les deux extrémités","Échanger les tables de routage","Fermer le tunnel en fin de vie"],e:"La phase 1 a déjà créé un canal sûr et authentifié ; la phase 2 l'utilise pour créer les CHILD_SA."},
+{tf:false,q:"Vrai ou faux : la phase 1 utilise forcément les mêmes algorithmes que la SA IPsec finale.",e:"Chaque phase négocie ses propres algorithmes."},
+{q:"Pour une authentification IPsec par signature RSA, avec quelle clé chiffre-t-on le condensat ?",o:["La clé privée de l'émetteur","La clé publique de l'émetteur","La clé privée du destinataire","La clé publique du destinataire"],e:"Chiffrer avec sa clé privée = signer ; tout le monde vérifie avec la clé publique."},
 {tf:true,q:"Vrai ou faux : selon l'ANSSI, l'authentification par clé prépartagée (PSK) reste possible.",e:"C'est la règle 35 de ses recommandations IPsec."},
-{q:"Étape 1 du fonctionnement d'IPsec en 5 étapes :",o:["L'équipement A envoie du trafic « intéressant » entre les deux réseaux d'extrémité","IKE phase 2","Transfert chiffré","Fermeture du tunnel"],e:"C'est ce trafic qui déclenche la négociation."},
-{q:"Quand le tunnel IPsec est-il fermé ?",o:["Lorsque sa durée de vie est écoulée","Après chaque paquet","Jamais","Quand le routeur redémarre seulement"],e:"Étape 5 : expiration de la durée de vie."},
-{q:"Où l'ANSSI traite-t-elle le choix des algorithmes et la taille des clés ?",o:["Dans le RGS, annexe B1","Dans la RFC 4301","Dans le guide GNS3","Dans la RFC 5036"],e:"Ces recommandations seront bientôt revues pour la cryptographie post-quantique."},
-{q:"Comment l'ANSSI envisage-t-elle la transition post-quantique d'IPsec ?",o:["Par hybridation (algorithme classique + algorithme post-quantique)","En abandonnant IPsec","En revenant à IKEv1","En supprimant l'authentification"],e:"Les recommandations actuelles sont « bientôt obsolètes » à cause de la PQC."}]},
+{ek:"steps",q:"Quelle est l'étape 1 du fonctionnement d'IPsec en 5 étapes ?",o:["Un trafic « intéressant » arrive","La phase 2 d'IKE négocie la SA","Le transfert chiffré commence","Le tunnel expire et se ferme"],e:"C'est ce trafic, qui correspond à une règle de protection, qui déclenche IKE."},
+{ek:"steps",q:"Quand le tunnel IPsec est-il fermé ?",o:["À la fin de sa durée de vie","Après chaque paquet envoyé","Au premier paquet rejeté","Jamais, il reste ouvert"],e:"Étape 5 : la SA expire (durée ou volume) ; IKE peut la renouveler avant."},
+{q:"Où l'ANSSI traite-t-elle le choix des algorithmes et la taille des clés ?",o:["Dans le RGS, annexe B1","Dans la RFC 4301, section 5","Dans le RGS, annexe A2","Dans la RFC 5996, section 3"],e:"Le Référentiel général de sécurité, annexe B1, fixe les mécanismes et tailles de clés."},
+{q:"Comment l'ANSSI envisage-t-elle la transition post-quantique d'IPsec ?",o:["Par hybridation classique + post-quantique","Par abandon d'IPsec au profit de TLS","Par retour aux échanges IKEv1","Par suppression des signatures RSA"],e:"Hybride → reste sûr tant que l'un des deux mécanismes résiste."}]},
 {id:"tun",code:"ANIM",name:"Un tunnel IPsec pas à pas",alt:"Boss · L'échange IKEv2",boss:1,
 lesson:[
 ["Le déclencheur","Le paquet de PC A arrive à la passerelle A, qui consulte sa SPD (Security Policy Database) : règle PROTECT (ESP, tunnel). Sa SAD (Security Association Database) est vide : le paquet attend et IKE démarre vers B en UDP 500."],
@@ -572,27 +670,27 @@ lesson:[
 ["CHILD_SA","Une paire de SA ESP unidirectionnelles ; chaque SPI est choisi par le récepteur. Clés : KEYMAT = prf+(SK_d, Ni | Nr). 4 messages, 2 allers-retours (IKEv1 : 9)."],
 ["ESP en mode tunnel","Trailer (padding, Next Header = 4), chiffrement AES-256-GCM, en-tête ESP (SPI + numéro de séquence) authentifié, ICV, nouvel en-tête IP protocole 50. Le récepteur contrôle SPI, séquence (anti-rejeu), ICV, déchiffre et vérifie les sélecteurs. Renouvellement par CREATE_CHILD_SA, NAT-T en UDP 4500."]],
 qs:[
-{q:"Quelle base consulte la passerelle pour savoir si un trafic doit être protégé ?",o:["La SPD (Security Policy Database)","La SAD (Security Association Database)","La LFIB","La table ARP"],e:"La SPD contient la règle PROTECT ; la SAD contient les SA actives."},
-{q:"Port UDP utilisé par IKE au départ :",n:500,t:0,e:"Si un NAT est détecté, IKE et ESP basculent sur UDP 4500 (NAT-T)."},
-{q:"Port UDP utilisé après détection d'un NAT (NAT-T) :",n:4500,t:0,e:"ESP est alors encapsulé dans UDP pour traverser l'équipement de traduction."},
-{q:"Les messages IKE_SA_INIT sont…",o:["envoyés en clair","chiffrés en AES-GCM","signés par ECDSA","transportés par ESP"],e:"Aucune clé n'existe encore ; la sécurité repose sur les clés privées DH qui ne sont jamais transmises."},
-{q:"À quoi servent les nonces Ni et Nr ?",o:["Rendre chaque négociation unique et empêcher le rejeu","Chiffrer les messages","Identifier la SA","Signer les certificats"],e:"Ils entrent aussi dans le calcul des clés."},
-{q:"Qu'est-ce qu'un SPI ?",o:["Une étiquette permettant au récepteur de retrouver la bonne SA","Une clé de chiffrement","Un certificat","Un numéro de port"],e:"C'est un identifiant, pas une clé ; la valeur 0 signifie « pas encore attribué »."},
-{q:"Pourquoi la confidentialité persistante (PFS) est-elle assurée ?",o:["Les clés DH a et b sont éphémères et détruites après usage","Le certificat ne change jamais","Les nonces sont secrets","IKE_SA_INIT est chiffré"],e:"Même si la clé privée d'un certificat est volée plus tard, le trafic enregistré reste indéchiffrable."},
-{q:"Limite de Diffie-Hellman seul :",o:["Il n'authentifie personne : un homme du milieu peut mener deux échanges séparés","Il est trop lent","Il transmet le secret","Il ne marche pas sur Internet"],e:"IKE_AUTH corrige cela avec les signatures."},
-{q:"Quelle clé sert de graine aux clés des CHILD_SA (ESP) ?",o:["SK_d","SK_ai","SK_ei","SK_pi"],e:"SK_a : intégrité IKE ; SK_e : chiffrement IKE ; SK_p : calcul du payload AUTH."},
-{q:"Comment est calculé SKEYSEED ?",o:["prf(Ni | Nr, g^ir)","prf(SK_d, Ni | Nr)","g^ir seul","SHA-1(SPIi | SPIr)"],e:"Puis prf+(SKEYSEED, Ni | Nr | SPIi | SPIr) produit toutes les clés de l'IKE SA."},
-{q:"Dans un échange IKEv2 avec la suite AES-CBC-256 / HMAC-SHA2-256-128, qu'est-ce qui protège IKE_AUTH ?",o:["AES-256-CBC pour la confidentialité et HMAC-SHA2-256-128 pour l'intégrité","Rien, il est en clair","AES-GCM uniquement","RSA seul"],e:"Les clés utilisées sont SK_ei/SK_er et SK_ai/SK_ar."},
-{q:"Sur quoi porte la signature AUTH de A ?",o:["Le message 1 complet (avec KEi), Nr et prf(SK_pi, IDi)","Le certificat de B","Le paquet ESP","Uniquement l'adresse IP de A"],e:"Elle lie l'identité de A à cet échange DH précis."},
-{q:"Combien de messages IKEv2 faut-il pour obtenir une IKE SA authentifiée et un premier tunnel ESP ?",n:4,t:0,e:"2 allers-retours : IKE_SA_INIT puis IKE_AUTH. IKEv1 en demandait 9."},
-{tf:true,q:"Vrai ou faux : une SA IPsec est unidirectionnelle, il en faut une par sens.",e:"Chaque SPI est choisi par le récepteur de ce sens."},
-{q:"Mode par défaut en IKEv2, sans notification USE_TRANSPORT_MODE :",o:["Mode tunnel","Mode transport","Mode AH","Mode GRE"],e:"Le mode transport doit être demandé explicitement."},
-{q:"En AES-GCM, l'en-tête ESP (SPI + numéro de séquence) est…",o:["authentifié mais non chiffré","chiffré et authentifié","ni chiffré ni authentifié","supprimé"],e:"Le récepteur doit le lire en clair pour retrouver la SA (données associées, AAD)."},
-{q:"Valeur de Next Header dans le trailer ESP quand on encapsule un paquet IPv4 :",n:4,t:0,e:"4 indique IP-in-IP (IPv4 encapsulé)."},
-{q:"Que voit un observateur sur Internet d'un paquet ESP en mode tunnel ?",o:["Les IP externes des passerelles, le protocole 50, le SPI et le numéro de séquence","Les IP internes et les ports","Les données en clair","Rien du tout"],e:"Les adresses internes, les ports et les données sont chiffrés."},
-{g:"replay",p:{},tf:false,q:"Vrai ou faux : fenêtre anti-rejeu de 64, plus grand numéro reçu 200, numéros déjà vus 190 et 195. Le paquet n° 120 est accepté.",e:"Faux : 120 ≤ 200 − 64 = 136, il est hors de la fenêtre et rejeté."},
-{q:"À quoi sert le numéro de séquence ESP ?",o:["Anti-rejeu : le récepteur rejette un numéro déjà vu ou hors fenêtre","Chiffrer le paquet","Identifier la SA","Choisir le groupe DH"],e:"Il est incrémenté à chaque paquet."},
-{q:"Quel échange renouvelle une CHILD_SA avant expiration ?",o:["CREATE_CHILD_SA","IKE_SA_INIT","INFORMATIONAL","IKE_AUTH"],e:"INFORMATIONAL sert au Dead Peer Detection et à la suppression (DELETE)."}]}
+{q:"Quelle base la passerelle consulte-t-elle pour savoir si un trafic doit être protégé ?",o:["La SPD","La SAD","La LFIB","La RIB"],e:"SPD = politiques (PROTECT, BYPASS, DISCARD) ; SAD = SA actives."},
+{q:"Port UDP utilisé par IKE au départ :",n:500,t:0,e:"IKE démarre sur UDP 500 ; avec un NAT, il passe sur UDP 4500."},
+{q:"Port UDP utilisé après détection d'un NAT (NAT-T) :",n:4500,t:0,e:"ESP (protocole 50, sans ports) ne traverse pas un NAT → on l'encapsule dans UDP 4500."},
+{ek:"ike",q:"Comment sont envoyés les messages IKE_SA_INIT ?",o:["En clair","Chiffrés en AES","Signés en ECDSA","Encapsulés en ESP"],e:"Aucune clé n'existe encore ; seules les clés privées DH, jamais transmises, protègent la suite."},
+{q:"À quoi servent les nonces Ni et Nr ?",o:["Rendre chaque négociation unique","Chiffrer les messages d'IKE_AUTH","Identifier la SA chez le récepteur","Signer les certificats des passerelles"],e:"Valeurs neuves à chaque échange → un ancien échange rejoué ne donne pas les mêmes clés."},
+{q:"Qu'est-ce qu'un SPI ?",o:["Une étiquette qui identifie la SA","Une clé qui chiffre les paquets","Un certificat de la passerelle","Un numéro de port UDP réservé"],e:"Le récepteur lit le SPI en clair pour retrouver la bonne SA ; ce n'est pas un secret."},
+{q:"Pourquoi la confidentialité persistante (PFS) est-elle assurée ?",o:["Les clés DH sont éphémères et détruites","Les certificats ne changent jamais","Les nonces restent toujours secrets","IKE_SA_INIT est entièrement chiffré"],e:"Sans les clés DH a et b, même la clé du certificat volée plus tard ne déchiffre pas le passé."},
+{q:"Quelle est la limite de Diffie-Hellman seul ?",o:["Il n'authentifie personne","Il transmet le secret partagé","Il exige une clé prépartagée","Il ne fonctionne qu'en IPv6"],e:"Un homme du milieu peut faire deux DH séparés → IKE_AUTH ajoute les signatures."},
+{q:"Quelle clé sert de graine aux clés des CHILD_SA (ESP) ?",o:["SK_d","SK_ai","SK_ei","SK_pi"],e:"SK_a → intégrité d'IKE, SK_e → chiffrement d'IKE, SK_p → calcul d'AUTH."},
+{q:"Comment est calculé SKEYSEED ?",o:["prf(Ni | Nr, gⁱʳ)","prf(SK_d, Ni | Nr)","prf(SPIi | SPIr, Ni)","prf(gⁱʳ, SK_d | Nr)"],e:"Nonces + secret DH → SKEYSEED, puis prf+ dérive toutes les clés de l'IKE SA."},
+{q:"Une IKE SA utilise AES-CBC-256 et HMAC-SHA2-256-128. Qu'est-ce qui protège IKE_AUTH ?",o:["AES-CBC chiffre, HMAC contrôle l'intégrité","HMAC chiffre, AES-CBC contrôle l'intégrité","AES-CBC chiffre, sans contrôle d'intégrité","Rien : les messages IKE_AUTH sont en clair"],e:"Clés SK_e pour le chiffrement, SK_a pour l'ICV de chaque message."},
+{q:"Sur quoi porte la signature AUTH envoyée par A ?",o:["Le message 1, Nr et prf(SK_pi, IDi)","Le message 2, Ni et prf(SK_pr, IDr)","Le certificat de B et son nonce Nr","L'adresse IP de A et son SPI"],e:"Le message 1 contient KEi → la signature lie l'identité de A à cet échange DH précis."},
+{ek:"ike",q:"Combien de messages IKEv2 faut-il pour une IKE SA authentifiée et un premier tunnel ESP ?",n:4,t:0,e:"IKE_SA_INIT (2) + IKE_AUTH (2)\n= 4 messages, 2 allers-retours (IKEv1 : 9)"},
+{tf:true,q:"Vrai ou faux : une SA IPsec est unidirectionnelle, il en faut une par sens.",e:"Chaque sens a sa clé, son compteur et un SPI choisi par son récepteur."},
+{q:"Quel est le mode par défaut en IKEv2, sans notification `USE_TRANSPORT_MODE` ?",o:["Le mode tunnel","Le mode transport","Le mode AH seul","Le mode GRE"],e:"Le mode transport doit être demandé explicitement."},
+{ek:"esp",q:"Avec AES-GCM, comment est traité l'en-tête ESP (SPI + numéro de séquence) ?",o:["Authentifié, non chiffré","Chiffré, non authentifié","Chiffré et authentifié","Ni chiffré ni authentifié"],e:"Le récepteur doit lire le SPI en clair pour trouver la SA ; l'ICV le protège quand même (AAD)."},
+{q:"Valeur de Next Header dans le trailer ESP quand on encapsule un paquet IPv4 :",n:4,t:0,e:"4 = IPv4 encapsulé (IP-in-IP)."},
+{ek:"esp",q:"Que voit un observateur sur Internet d'un paquet ESP en mode tunnel ?",o:["IP des passerelles, protocole 50, SPI, séquence","IP internes, ports TCP, protocole 50, SPI","IP des passerelles, ports TCP, données, SPI","IP internes, protocole 50, données, séquence"],e:"Tout le paquet d'origine (IP internes, ports, données) est chiffré."},
+{g:"replay",p:{},tf:false,q:"Vrai ou faux : fenêtre anti-rejeu de 64, plus grand numéro reçu 200, numéros déjà vus 190 et 195. Le paquet n° 120 est accepté.",e:"Limite basse = 200 − 64 = 136\n120 ≤ 136 → hors fenêtre, rejeté"},
+{q:"À quoi sert le numéro de séquence ESP ?",o:["À bloquer le rejeu de paquets","À choisir la SA du récepteur","À chiffrer la charge utile","À ordonner les fragments IP"],e:"Compteur croissant + fenêtre glissante → un paquet déjà vu ou trop vieux est rejeté."},
+{q:"Quel échange renouvelle une CHILD_SA avant son expiration ?",o:["CREATE_CHILD_SA","IKE_SA_INIT","INFORMATIONAL","IKE_AUTH"],e:"INFORMATIONAL sert au Dead Peer Detection et à la suppression (DELETE)."}]}
 ];
 const EXTRA={};
 const WIKI=[
@@ -644,11 +742,13 @@ Les VPN isolent, dans le cœur de l'opérateur, les trafics de deux organisation
 - Un VPN IPsec crée un tunnel entre deux sites via Internet (réseau public) : les données doivent être chiffrées.
 - Un VPN MPLS est construit à travers le réseau d'un seul opérateur : le chiffrement est inutile.`},
 {id:"cm3-labels",h:"6. Les labels MPLS",b:`Un label MPLS est un identifiant de longueur fixe 32 bits, inséré entre l'en-tête de niveau 2 et l'en-tête de niveau 3. MPLS est donc dit de niveau 2,5.
+!fig shim
 Cette entrée de 32 bits contient notamment la valeur du label et un champ TTL propre à MPLS : en cœur de réseau, c'est ce TTL MPLS qui est décrémenté, pas celui de l'en-tête IP.
 ## Commutation de labels
 - En entrée, un edge LSR insère un label (push label) en fonction de la FEC.
 - Un LSR commute en se basant uniquement sur le label (swap label) : il ne fait plus de routage.
 - En sortie, un edge LSR retire le label (pop label) et fait suivre le paquet.
+!fig lsp
 ## Empilement de labels
 Dans une trame Ethernet, la présence d'au moins un label est signalée par l'ethertype 0x8847. On peut avoir plusieurs labels :
 - MPLS VPN : un deuxième label identifie le concentrateur VPN à utiliser ;
@@ -678,18 +778,21 @@ Les routeurs calculent toujours le meilleur chemin avec un IGP et construisent u
 - le label d'entrée ;
 - le label de sortie (ou l'indication pop label au dernier saut) ;
 - l'interface de sortie ;
-- le préfixe IP.`},
+- le préfixe IP.
+!fig lfibbuild`},
 {id:"cm3-ldp",h:"9. Distribution de labels : LDP",b:`LDP (Label Distribution Protocol), RFC 5036.
 Les routeurs voisins établissent une adjacence : Hello en UDP multicast vers 224.0.0.2, puis connexion TCP sur le port 646.
 ## Deux modes
 - Unsolicited Downstream : le routeur annonce spontanément à ses voisins un label pour chaque préfixe ou FEC qu'il connaît.
 - Downstream on Demand : un routeur demande explicitement un label pour une FEC.
 Avec LDP, l'attribution d'un label à une FEC est toujours faite par le LSR en aval par rapport au sens des données (downstream LSR).
-Les routeurs construisent leur LIB en consolidant les informations reçues de leurs voisins LDP.`},
+Les routeurs construisent leur LIB en consolidant les informations reçues de leurs voisins LDP.
+!fig ldp`},
 {id:"cm3-php",h:"10. Penultimate Hop Popping (PHP)",b:`Plutôt qu'annoncer un vrai label, le dernier routeur du LSP peut annoncer le label Implicit-Null (label réservé 3).
 L'avant-dernier routeur (le pénultième), en recevant ce binding, sait qu'il doit faire un pop au lieu d'un swap. Le label Implicit-Null n'apparaît donc jamais sur le lien.
 Intérêt : le dernier routeur n'a pas à analyser un label puis à faire une recherche dans sa FIB.
-C'est le mode configuré par défaut sur Cisco IOS.`},
+C'est le mode configuré par défaut sur Cisco IOS.
+!fig php`},
 {id:"cm3-config",h:"11. Mise en œuvre sur routeurs Cisco",b:`- Configurer les interfaces physiques et une interface de loopback.
 - Configurer un IGP dans le domaine, en incluant les loopbacks dans les mises à jour.
 - Activer CEF.
@@ -699,7 +802,7 @@ C'est le mode configuré par défaut sur Cisco IOS.`},
 > Router(config-if)# mpls ip
 > Router# show mpls ip binding
 > Router# show mpls forwarding-table
-show mpls ip binding affiche la LIB ; show mpls forwarding-table affiche la LFIB.`}]},
+\`show mpls ip binding\` affiche la LIB ; \`show mpls forwarding-table\` affiche la LFIB.`}]},
 {id:"qz3",code:"QZ3",title:"Quizz de compréhension MPLS (corrigé)",sections:[
 {id:"qz3-couche",h:"1. Couche et tables",b:`- MPLS appartient à la couche 2,5 du modèle OSI : vrai.
 - MPLS utilise les informations de la table de routage et de la table de commutation (pas uniquement l'une des deux).`},
@@ -718,7 +821,8 @@ Réponse fausse : « le routeur ne stocke que la table de commutation ». Il gar
 {id:"cm4",code:"CH4",title:"Les VPN MPLS",sections:[
 {id:"cm4-archi",h:"1. Architecture et terminologie",b:`- Routeurs P (Provider) : appartiennent au cœur de réseau de l'opérateur et n'ont aucune notion de VPN.
 - Routeurs PE (Provider Edge) : routeurs de l'opérateur qui raccordent les clients et réalisent les VPN.
-- Routeurs CE (Customer Edge) : appartiennent au client, sont connectés à un PE et n'ont aucune notion de MPLS.`},
+- Routeurs CE (Customer Edge) : appartiennent au client, sont connectés à un PE et n'ont aucune notion de MPLS.
+!fig pece`},
 {id:"cm4-secu",h:"2. La sécurité des VPN MPLS",b:`MPLS/VPN ne fournit aucun chiffrement, car ce n'est pas nécessaire. La RFC 4364 (BGP/MPLS IP Virtual Private Networks, §1.6) explique en substance :
 - ces VPN, même sans cryptographie, visent un niveau de sécurité équivalent à un backbone de niveau 2 (par exemple Frame Relay) ;
 - sauf erreur de configuration ou interconnexion volontaire, un système d'un VPN ne peut pas accéder à un autre VPN ;
@@ -733,7 +837,8 @@ Réponse fausse : « le routeur ne stocke que la table de commutation ». Il gar
 Pour un VPN MPLS, il faut isoler le trafic des clients, qui peuvent avoir des plans d'adressage recouvrants : deux entreprises peuvent utiliser les mêmes adresses privées.
 Les PE supportent plusieurs tables de routage dissociées appelées VRF (Virtual Routing and Forwarding). Chaque VPN est associé à une VRF, et chaque VRF a sa propre table de routage.
 La configuration de VRF scinde la table de routage ; c'est MP-BGP qui permet aux VRF Red (et Blue) de PE1 et PE2 de communiquer.
-Analogie : les VLAN d'un commutateur, qui scindent la table de commutation.`},
+Analogie : les VLAN d'un commutateur, qui scindent la table de commutation.
+!fig vrf`},
 {id:"cm4-prelim",h:"5. Configurations préliminaires",b:`- Configurer les interfaces des routeurs (y compris les loopbacks), sauf les interfaces des PE connectées aux CE. Loopback 1.1.1.1/24 sur PE1, 2.2.2.2/24 sur PE2.
 - Mettre en place le routage interne de l'opérateur (OSPF), en annonçant les loopbacks : elles servent aux voisinages MP-BGP.
 - Configurer MPLS dans le réseau de l'opérateur.
@@ -763,6 +868,7 @@ On accole donc à chaque réseau IPv4 d'une VRF un identifiant RD (Route Disting
 Le RD s'écrit « ASN:nn » ou « IP-Address:nn », où nn est un nombre sur 32 bits fixé par l'administrateur. Il est conseillé d'avoir un RD unique par routeur et par VRF.
 Une route VPNv4 est formée d'un RD et d'un préfixe IPv4 : RD:Subnet/Masque.
 $ Exemple : 100:1:192.168.1.0/24 (RD = 100:1 pour la VRF Red de PE1)
+!fig vpnv4
 > PE(config-vrf)# rd <id_rd>`},
 {id:"cm4-mpbgp",h:"9. MP-BGP",b:`MP-BGP (MultiProtocol BGP) est une extension de BGP-4 qui permet d'échanger des routes multicast, des routes IPv6 et des routes VPNv4.
 - MP-iBGP : peering entre routeurs d'un même AS.
@@ -782,6 +888,7 @@ Exemple : le routeur 1 exporte les routes de la VRF FOO avec le RT 100:1 ; le ro
 >  route-target import 100:1
 ## Application
 La VRF red de PE1 doit importer ce que la VRF red de PE2 exporte, et réciproquement. Exemple : PE1 exporte 1:1 et importe 3:3, PE2 exporte 3:3 et importe 1:1 (pour blue : 2:2 et 4:4).
+!fig rt
 > PE1(config)# ip vrf red
 > PE1(config-vrf)# route-target export 1:1
 > PE1(config-vrf)# route-target import 3:3
@@ -793,7 +900,8 @@ La VRF red de PE1 doit importer ce que la VRF red de PE2 exporte, et réciproque
 Un seul identifiant de RT suffit :
 > route-target both 500:1000
 ## Hub and spoke
-Un site central (hub) et des agences distantes (spokes). Cette topologie sert par exemple à redistribuer une route par défaut, comme un accès à Internet, depuis le site central.`},
+Un site central (hub) et des agences distantes (spokes). Cette topologie sert par exemple à redistribuer une route par défaut, comme un accès à Internet, depuis le site central.
+!fig topos`},
 {id:"cm4-bgpconf",h:"12. Étape 5 : configuration de MP-BGP",b:`Une route peut porter une liste d'attributs community. Chaque community est un nombre de 32 bits, souvent noté x:y (x = numéro d'AS, y = valeur propre à l'AS). Une communauté étendue fait 64 bits : c'est le cas des RT.
 Pour échanger des routes VPNv4, on utilise address-family vpnv4, on active le voisinage avec le pair iBGP, puis on autorise l'émission et la réception des communautés étendues.
 > PE1(config)# router bgp 100
@@ -875,7 +983,8 @@ Mes données sont alors en clair dans le calculateur. C'est un problème :
 - qu'il me fournisse le résultat correct.
 Le calculateur travaille donc sur des données chiffrées par moi et fournit un résultat chiffré, que je déchiffre :
 $ f(Enc(d1), Enc(d2)) = Enc(f(d1, d2))
-On demande que les fonctions Enc et f commutent.`},
+On demande que les fonctions Enc et f commutent.
+!fig trust`},
 {id:"he-ml",h:"4. Exemple : machine learning sur données chiffrées",b:`- Le modèle est entraîné chez son propriétaire.
 - Il est déployé dans le cloud ou chez un tiers.
 - Le client envoie ses données chiffrées.
@@ -900,7 +1009,8 @@ $ f homomorphisme multiplicatif : f(x × y) = f(x) × f(y)
 - Les cryptosystèmes d'ElGamal et de Paillier sont présentés comme homomorphes additivement (mais pas multiplicativement). Pour ElGamal, c'est vrai dans sa variante qui chiffre g^m (ElGamal exponentiel) : la forme de base est multiplicative sur les messages (voir les preuves du boss).
 ## Preuve pour RSA
 Soient m1 et m2 deux messages, c1 et c2 leurs cryptogrammes RSA, avec la clé publique (n, e) :
-$ c1 × c2 = m1^e × m2^e = (m1 × m2)^e mod n = Enc(m1 × m2)`},
+$ c1 × c2 = m1^e × m2^e = (m1 × m2)^e mod n = Enc(m1 × m2)
+!fig phe`},
 {id:"he-fhe",h:"8. Chiffrement totalement homomorphe (FHE)",b:`Une fonction de chiffrement est totalement homomorphe (FHE) si elle est homomorphe additivement et multiplicativement.
 - 2009 : Craig Gentry publie sa thèse de doctorat et propose le premier schéma de chiffrement totalement homomorphe, fondé sur la théorie des réseaux euclidiens.
 - Ce cryptosystème est complexe à mettre en œuvre.
@@ -950,7 +1060,8 @@ $ Σ Enc(v_i) = Enc(Σ v_i)
 - Seul le résultat Enc(Σ v_i) est déchiffré avec la clé privée.
 - Personne ne peut remonter aux votes individuels.
 - On peut externaliser les calculs dans le cloud.
-Exemple : 5 électeurs votent 1, 0, 1, 1, 0 : le déchiffrement de la somme donne 3 OUI.`}]},
+Exemple : 5 électeurs votent 1, 0, 1, 1, 0 : le déchiffrement de la somme donne 3 OUI.
+!fig vote`}]},
 {id:"ipsec",code:"IPSEC",title:"VPN IPsec",sections:[
 {id:"ipsec-vpn",h:"1. Qu'est-ce qu'un VPN ?",b:`Un VPN est un réseau virtuel qui permet à deux réseaux distants de communiquer en toute sécurité, y compris lorsque la communication passe par des réseaux inconnus et non fiables (FAI ou Internet).
 Exemple : une entreprise possède deux sites qui doivent communiquer via Internet. Comment faire passer les flux en toute sécurité, à travers un Internet qu'on ne maîtrise pas, comme si les deux réseaux privés étaient directement connectés ?`},
@@ -977,7 +1088,8 @@ Le condensat obtenu par la méthode PSK est chiffré par la clé secrète (priv�
 L'authentification par clé prépartagée (PSK) reste possible (règle 35). Les certificats et signatures restent la méthode la plus robuste.`},
 {id:"ipsec-modes",h:"7. ESP : mode transport et mode tunnel",b:`- Mode transport : l'en-tête ESP s'insère entre l'en-tête IP d'origine et les données ; seule la charge utile est protégée, les adresses IP d'origine restent visibles.
 - Mode tunnel : un nouveau paquet IP est généré pour contenir un paquet ESP, qui contient lui-même le paquet IP initial sans modification. Cette encapsulation est réalisée par le routeur d'entrée du tunnel.
-En mode tunnel, les adresses internes des deux sites sont donc cachées : un observateur ne voit que les adresses des passerelles.`},
+En mode tunnel, les adresses internes des deux sites sont donc cachées : un observateur ne voit que les adresses des passerelles.
+!fig modes`},
 {id:"ipsec-sa",h:"8. Security Associations",b:`Pour chaque VPN, on appelle Security Association (SA) les données de contexte telles que :
 - les hôtes source et destination (extrémités du VPN) ;
 - le mode (transport ou tunnel) et les protocoles (AH ou ESP) employés ;
@@ -988,12 +1100,14 @@ Les paramètres cryptographiques (algorithmes, tailles de clés) peuvent être f
 - Phase 1 : un canal sécurisé (chiffré et authentifié) est créé entre les deux extrémités.
 - Phase 2 : ce canal sert à négocier les paramètres de la SA du tunnel IPsec, appelée CHILD_SA.
 La première phase utilise aussi des algorithmes cryptographiques, qui ne sont pas nécessairement les mêmes que ceux finalement retenus dans la SA IPsec.
-Les paramètres du canal négocié en phase 1, qui protège la phase 2, sont parfois appelés ISAKMP SA ou IKE_SA, par opposition aux IPsec SA, négociées en phase 2 et qui protègent le trafic utile.`},
+Les paramètres du canal négocié en phase 1, qui protège la phase 2, sont parfois appelés ISAKMP SA ou IKE_SA, par opposition aux IPsec SA, négociées en phase 2 et qui protègent le trafic utile.
+!fig ike`},
 {id:"ipsec-5etapes",h:"10. IPsec en 5 étapes",b:`- Étape 1 : l'équipement A envoie du trafic « intéressant », c'est-à-dire du trafic entre des équipements des deux réseaux d'extrémité.
 - Étape 2 : la phase 1 d'IKE authentifie les pairs (les deux routeurs) et négocie la SA d'IKE, pour créer de façon sécurisée le tunnel en phase 2.
 - Étape 3 : la phase 2 d'IKE négocie de façon sécurisée les paramètres de la SA IPsec pour activer le tunnel chiffré.
 - Étape 4 : le tunnel étant activé, le transfert de données se fait de façon sécurisée avec les algorithmes de la SA IPsec.
-- Étape 5 : le tunnel IPsec est fermé lorsque sa durée de vie est écoulée.`},
+- Étape 5 : le tunnel IPsec est fermé lorsque sa durée de vie est écoulée.
+!fig steps`},
 {id:"ipsec-algos",h:"11. Choix des algorithmes et post-quantique",b:`Le choix des algorithmes cryptographiques et le dimensionnement des clés sont traités dans le Référentiel général de sécurité (RGS) de l'ANSSI, annexe B1 « Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques ».
 Les recommandations actuelles de l'ANSSI sont bientôt obsolètes à cause de la cryptographie post-quantique (PQC).
 Le cours présente aussi des exemples de profils de chiffrement IPsec (recommandations de sécurisation des pare-feux Stormshield Network Security, SNS).
@@ -1050,7 +1164,8 @@ Bilan : 4 messages, 2 allers-retours. IKEv1 en demandait 9 (main mode + quick mo
 - Chiffrement AES-256-GCM avec la clé A vers B et un IV unique de 8 octets.
 - Ajout de l'en-tête ESP (SPI du récepteur, numéro de séquence) et de l'ICV (tag GCM de 16 octets).
 - Ajout du nouvel en-tête IP entre passerelles, protocole 50.
-Chiffré : de l'IP interne au trailer. Authentifié par l'ICV : de l'en-tête ESP au trailer. Avec GCM, l'en-tête ESP est authentifié sans être chiffré (AAD) : le récepteur doit le lire pour retrouver la SA.`},
+Chiffré : de l'IP interne au trailer. Authentifié par l'ICV : de l'en-tête ESP au trailer. Avec GCM, l'en-tête ESP est authentifié sans être chiffré (AAD) : le récepteur doit le lire pour retrouver la SA.
+!fig esp`},
 {id:"tun-transit",h:"9. Transit et décapsulation",b:`Un observateur sur Internet voit les IP externes, le protocole 50, le SPI et le numéro de séquence ; il ne voit ni les IP internes, ni les ports, ni les données.
 À réception, GW B :
 - retrouve la SA dans sa SAD grâce au SPI ;
@@ -1127,40 +1242,147 @@ kv=rows=>'<table class="qtab"><tbody>'+rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+r
 prim=p=>{const ph=p-1,fs=[];let n=ph;for(let d=2;d*d<=n;d++)if(n%d===0){fs.push(d);while(n%d===0)n/=d}if(n>1)fs.push(n);const gs=[];for(let g=2;g<p;g++)if(fs.every(f=>pw(g,ph/f,p)!==1))gs.push(g);return gs};
 return {
  lfib(){const ins=shuf([16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]).slice(0,4),outs=shuf([31,32,33,40,41,42,55,56,77,88,99,101]).slice(0,4),ifs=shuf(["Fa0/0","Fa0/1","Fa1/0","Fa2/0"]),pf=shuf(["10.0.0.0/8","172.16.0.0/16","192.168.1.0/24","192.168.2.0/24"]);
-  const k=ri(0,3),pop=(k+ri(1,3))%4,rows=ins.map((l,i)=>[l,i===pop?"pop":outs[i],ifs[i],pf[i]]);
+  const k=ri(0,3),pop=(k+ri(1,3))%4,rows=ins.map((l,i)=>[l,i===pop?"pop":outs[i],ifs[i]]);
   return {q:"Voici la LFIB d'un LSR de cœur. Un paquet arrive avec le label "+ins[k]+" : quel label porte-t-il en sortie ?",qo:"Un paquet arrive avec le label "+ins[k]+" sur ce LSR : quel label porte-t-il en sortie ?",n:outs[k],t:0,
-   e:"La LFIB associe le label d'entrée "+ins[k]+" au label de sortie "+outs[k]+" (interface "+ifs[k]+") : le LSR fait un swap, sans recherche longest match.",fig:tab(["Entrée","Sortie","Interface","Préfixe"],rows),side:"right"};},
- stack(){const k=ri(1,5);return {q:"Un paquet traverse le cœur MPLS avec une pile de "+k+" label"+(k>1?"s":"")+". Combien d'octets la pile MPLS ajoute-t-elle ?",n:4*k,t:0,e:k+" × 32 bits = "+(32*k)+" bits = "+(4*k)+" octets."};},
- mtu(){const k=ri(1,4),m=pick([1500,1500,9000,1600]);return {q:"Sur un lien Ethernet de MTU "+m+" octets, un paquet porte "+k+" label"+(k>1?"s":"")+" MPLS. Quelle taille maximale (octets) peut avoir le paquet IP transporté ?",n:m-4*k,t:0,e:k+" label"+(k>1?"s":"")+" = "+k+" × 4 = "+(4*k)+" octets ; "+m+" − "+(4*k)+" = "+(m-4*k)+" octets."};},
+   e:"Swap : on lit la ligne du label d'entrée, pas le préfixe.\nentrée "+ins[k]+" → sortie "+outs[k]+" (interface "+ifs[k]+")",fig:tab(["Label entrant","Label sortant","Interface"],rows),side:"right"};},
+ stack(){const k=ri(1,5);return {q:"Un paquet traverse le cœur MPLS avec une pile de "+k+" label"+(k>1?"s":"")+". Combien d'octets la pile MPLS ajoute-t-elle ?",n:4*k,t:0,e:"1 label = 32 bits = 4 octets\n"+k+" × 4 = "+(4*k)+" octets"};},
+ mtu(){const k=ri(1,4),m=pick([1500,1500,9000,1600]);return {q:"Sur un lien Ethernet de MTU "+m+" octets, un paquet porte "+k+" label"+(k>1?"s":"")+" MPLS. Quelle taille maximale (octets) peut avoir le paquet IP transporté ?",n:m-4*k,t:0,e:"Chaque label prend 4 octets dans la MTU.\n"+k+" × 4 = "+(4*k)+" octets\n"+m+" − "+(4*k)+" = "+(m-4*k)+" octets"};},
  rtimp(){const rts=shuf(["1:1","2:2","3:3","4:4","100:1","100:2","13:13","500:1000"]),names=["RED","BLUE","GREEN"],n=ri(2,3),imp=names.slice(0,n).map((v,i)=>[v,rts[i]]),k=ri(0,n-1),none=R()<0.2,rt=none?rts[5]:rts[k];
   const ans=none?"Aucune":imp[k][0],opts=[ans].concat(shuf(names.slice(0,n).filter(x=>x!==ans).concat(none?[]:["Aucune"]))).slice(0,4);
   if(opts.length<4)opts.push("Toutes");
   return {q:"Les VRF de PE2 importent les RT indiqués. Une route VPNv4 arrive avec le RT "+rt+" : dans quelle VRF est-elle importée ?",o:opts,
-   e:none?"Aucune VRF de PE2 n'importe le RT "+rt+" : la route n'est installée dans aucune VRF.":"Seule la VRF "+ans+" importe le RT "+rt+" : la route y est installée. Les noms de VRF et les RD n'interviennent pas.",
+   e:none?"Aucune VRF n'attend le RT "+rt+" → la route n'est installée nulle part.":"Seule "+ans+" importe le RT "+rt+" ; noms de VRF et RD n'interviennent pas.",
    fig:tab(["VRF","route-target import"],imp),side:"right"};},
  rsa(){for(;;){const ps=[3,5,7,11,13],p=pick(ps),q=pick(ps);if(p===q)continue;const n=p*q,ph=(p-1)*(q-1),es=[3,5,7,11].filter(e=>gcd(e,ph)===1&&e<ph);if(!es.length)continue;const e=pick(es),m1=ri(2,n-1),m2=ri(2,n-1),c1=pw(m1,e,n),c2=pw(m2,e,n),c=c1*c2%n,mm=m1*m2%n;
   if(pw(mm,e,n)!==c||c1===m1||c2===m2)continue;
   return {q:"RSA jouet (n = "+n+", e = "+e+") : on connaît c1 = Enc(m1) et c2 = Enc(m2). Combien vaut c1 × c2 mod n ?",n:c,t:0,
-   e:c1+" × "+c2+" = "+(c1*c2)+" ≡ "+c+" (mod "+n+"). C'est aussi Enc(m1 × m2) = "+mm+"^"+e+" mod "+n+" = "+c+" : RSA est homomorphe multiplicativement.",
+   e:"Le produit des chiffrés est le chiffré du produit.\n"+c1+" × "+c2+" = "+(c1*c2)+"\n"+(c1*c2)+" mod "+n+" = "+c+"\n= Enc(m1 × m2 mod n) = Enc("+mm+")",
    fig:kv([["n",n],["e",e],["m1",m1],["m2",m2],["c1",c1],["c2",c2]]),side:"right"};}},
  elgh(){const p=pick([11,13,17,19,23,29,31]),g=pick(prim(p).filter(v=>v<10)),x=ri(2,4),h=pw(g,x,p);
-  return {q:"ElGamal jouet : p = "+p+", g = "+g+", clé secrète x = "+x+". Calcule la clé publique h = g^x mod p.",n:h,t:0,e:g+"^"+x+" mod "+p+" = "+h+". La clé publique est (p, g, h) = ("+p+", "+g+", "+h+")."};},
+  return {q:"ElGamal jouet : p = "+p+", g = "+g+", clé secrète x = "+x+". Calcule la clé publique h = g^x mod p.",n:h,t:0,e:(()=>{let l="h = g^x mod p",v=1;for(let i=1;i<=x;i++){v=v*g%p;l+="\n"+g+"^"+i+" ≡ "+v;}return l+"\nh = "+h;})()};},
  elgprod(){const p=pick([11,13,17,19,23,29,31]),m1=ri(2,p-1),m2=ri(2,p-1),m=m1*m2%p;
   return {q:"ElGamal jouet, p = "+p+" : on multiplie composante par composante Enc(M1) et Enc(M2), chiffrés avec la même clé, pour M1 = "+m1+" et M2 = "+m2+". Quel message (mod "+p+") ce produit chiffre-t-il ?",n:m,t:0,
-   e:"(g^(k1+k2), M1·M2·h^(k1+k2)) chiffre M1 × M2 = "+(m1*m2)+" ≡ "+m+" (mod "+p+") : ElGamal de base est homomorphe multiplicativement sur les messages."};},
- vote(){const n=ri(5,8),c=ri(2,3),names=["A","B","C"].slice(0,c),v=[];for(let i=0;i<n;i++)v.push(ri(0,c-1));const j=ri(0,c-1),cnt=v.filter(x=>x===j).length;
-  const rows=v.map((x,i)=>["électeur "+(i+1)].concat(names.map((_,k)=>"Enc("+(k===x?1:0)+")")));
+   e:"Le produit chiffre M1 × M2 mod p (ElGamal de base est multiplicatif).\n"+m1+" × "+m2+" = "+(m1*m2)+"\n"+(m1*m2)+" mod "+p+" = "+m};},
+ vote(){const n=ri(5,7),c=ri(2,3),names=["A","B","C"].slice(0,c),v=[];for(let i=0;i<n;i++)v.push(ri(0,c-1));const j=ri(0,c-1),cnt=v.filter(x=>x===j).length;
+  const rows=v.map((x,i)=>[i+1].concat(names.map((_,k)=>"E("+(k===x?1:0)+")")));
   return {q:"Chaque électeur envoie un chiffré par candidat (1 pour son choix, 0 sinon). On fait la somme homomorphe de la colonne "+names[j]+" puis on la déchiffre : quel résultat obtient-on ?",n:cnt,t:0,
-   e:"Σ Enc(v_i"+names[j]+") = Enc(Σ v_i"+names[j]+") : le déchiffrement donne directement "+cnt+" voix pour "+names[j]+", sans révéler aucun bulletin. (Ici les 0 et 1 sont montrés pour l'exercice ; en vrai, le calculateur ne voit que des chiffrés.)",
-   fig:tab(["Électeur"].concat(names),rows),side:"right"};},
+   e:"On déchiffre seulement la somme de la colonne : aucun bulletin n'est ouvert.\n"+v.map(x=>x===j?1:0).join(" + ")+" = "+cnt,
+   fig:tab(["n°"].concat(names),rows)+"<p class=\"leg\">E(x) = Enc(x), le bulletin chiffré</p>",side:"right"};},
  replay(){const W=pick([32,64]),H=ri(150,400),lo=H-W;let seen=shuf(Array.from({length:W-1},(_,i)=>H-1-i)).slice(0,3).sort((a,b)=>a-b);
   const kind=ri(0,3);let s,acc,why;
-  if(kind===0){s=H+ri(1,20);acc=true;why=s+" > "+H+" : numéro plus récent, accepté (la fenêtre avance)."}
-  else if(kind===1){s=lo-ri(0,40);acc=false;why=s+" ≤ "+H+" − "+W+" = "+lo+" : hors de la fenêtre, rejeté."}
-  else if(kind===2){s=pick(seen);acc=false;why=s+" a déjà été reçu : rejeu détecté, rejeté."}
-  else {do{s=ri(lo+1,H-1)}while(seen.includes(s));acc=true;why=s+" est dans la fenêtre ("+(lo+1)+" à "+H+") et n'a jamais été vu : accepté."}
+  if(kind===0){s=H+ri(1,20);acc=true;why="numéro plus récent que tout ce qui a été reçu\n"+s+" > "+H+" → accepté, la fenêtre avance"}
+  else if(kind===1){s=lo-ri(0,40);acc=false;why="trop vieux pour la fenêtre\nlimite basse = "+H+" − "+W+" = "+lo+"\n"+s+" ≤ "+lo+" → rejeté"}
+  else if(kind===2){s=pick(seen);acc=false;why="numéro déjà reçu → rejeu détecté, rejeté"}
+  else {do{s=ri(lo+1,H-1)}while(seen.includes(s));acc=true;why="dans la fenêtre et jamais vu\n"+(lo+1)+" ≤ "+s+" ≤ "+H+" → accepté"}
   return {tf:acc,q:"Vrai ou faux : avec cette fenêtre anti-rejeu ESP, le paquet n° "+s+" est accepté.",e:(acc?"Vrai : ":"Faux : ")+why,
    fig:kv([["Fenêtre",W],["Plus grand n° reçu",H],["Déjà vus (dans la fenêtre)",seen.join(", ")],["Paquet reçu",s]]),side:"right"};}
+};})();
+
+/* Schémas du cours : FIG.nom() renvoie un SVG ou un tableau. ek = correction, fk = énoncé, « !fig nom » = wiki. */
+const FIG=(()=>{
+const svg=(g,lab,w,h)=>'<svg viewBox="0 0 '+w+' '+h+'" class="qsvg" role="img" aria-label="'+lab+'">'+g+'</svg>';
+const T=(x,y,t,cls,anc)=>'<text x="'+x+'" y="'+y+'" class="'+(cls||"ft")+'" text-anchor="'+(anc||"middle")+'">'+t+'</text>';
+const S=(x,y,t,fs)=>'<text x="'+x+'" y="'+y+'" class="ft" text-anchor="middle" style="font-size:'+(fs||10)+'px">'+t+'</text>';
+const box=(x,y,w,h,cls,t,fs)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+cls+'"/>'+(t?S(x+w/2,y+h/2+4,t,fs):"");
+const frame=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="fbox"/>';
+const arr=(x1,y1,x2,y2,cls)=>{const a=Math.atan2(y2-y1,x2-x1),s=7,p=(d)=>[x2-s*Math.cos(a+d),y2-s*Math.sin(a+d)];const[p1,p2]=[p(0.45),p(-0.45)];
+  return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" class="'+(cls||"fl")+'"/><path d="M'+x2+' '+y2+'L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'Z" class="fk"/>';};
+const node=(x,y,t,acid,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r||16)+'" class="'+(acid?"fa":"fz2")+'" style="stroke:var(--ink);stroke-width:2"/>'+S(x,y+4,t);
+const tag=(x,y,t)=>'<rect x="'+(x-15)+'" y="'+(y-10)+'" width="30" height="18" class="fa"/>'+S(x,y+3,t);
+const leg=t=>'<p class="leg">'+t+'</p>';
+const tab=(h,rows)=>'<table class="qtab"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+return {
+ shim(){let g="";const seg=[[10,80,"En-tête L2","fz2"],[90,62,"Label","fa"],[152,72,"En-tête IP","fz2"],[224,86,"Données","fbox"]];
+  seg.forEach(s=>g+=box(s[0],30,s[1]-2,34,s[3],s[2]));
+  g+=T(50,22,"niveau 2","ax")+T(121,22,"niveau 2,5","ax")+T(188,22,"niveau 3","ax")+T(121,82,"32 bits","ax")+T(160,108,"Ethernet : ethertype 0x8847 → un label suit","ax");
+  return svg(g,"Le label MPLS s'insère entre l'en-tête de niveau 2 et l'en-tête IP",320,118);},
+ lsp(){let g="";const xs=[34,118,202,286],nm=["Ingress","LSR","LSR","Egress"];
+  for(let i=0;i<3;i++)g+=arr(xs[i]+17,60,xs[i+1]-19,60);
+  xs.forEach((x,i)=>g+=node(x,60,"",i===0||i===3)+T(x,94,nm[i],"ax"));
+  g+=tag(76,38,"17")+tag(160,38,"24")+tag(244,38,"31");
+  g+=T(34,22,"push","ft")+T(118,22,"swap","ft")+T(202,22,"swap","ft")+T(286,22,"pop","ft");
+  g+=T(160,122,"Le label change à chaque saut ; le cœur ne regarde que lui","ax");
+  return svg(g,"Un LSP : push à l'entrée, swap dans le cœur, pop à la sortie",320,132);},
+ php(){let g="";const xs=[34,118,202,286];
+  for(let i=0;i<3;i++)g+=arr(xs[i]+17,62,xs[i+1]-19,62);
+  xs.forEach((x,i)=>g+=node(x,62,"R"+(i+1),i===2));
+  g+=tag(76,40,"17")+tag(160,40,"24")+box(226,31,36,18,"fz2","IP");
+  g+='<path d="M286 88 Q244 112 202 88" class="fd"/>'+arr(206,92,202,88,"fd");
+  g+=T(160,124,"R4 annonce le label 3 (Implicit-Null)","ax")+T(202,20,"pop ici","ft");
+  return svg(g,"PHP : le dernier routeur annonce le label 3, l'avant-dernier retire le label",320,134);},
+ ldp(){let g="";g+=node(60,56,"amont",0,26)+node(260,56,"aval",1,26);
+  g+=arr(88,46,232,46)+T(160,38,"sens des données →","ax");
+  g+='<path d="M232 70 L92 70" class="fd"/>'+arr(98,70,90,70,"fd")+T(160,90,"← « pour 10.0.0.0/8, utilise 24 »","ax");
+  g+=T(160,118,"C'est le LSR aval qui choisit et annonce le label","ft");
+  return svg(g,"LDP : le label est choisi par le LSR en aval",320,128);},
+ lfibbuild(){let g="";
+  g+=box(10,16,80,28,"fz2","IGP")+box(10,76,80,28,"fz2","LDP");
+  g+=box(126,16,80,28,"fbox","RIB")+box(126,76,80,28,"fbox","LIB");
+  g+=box(236,46,74,30,"fa","LFIB");
+  g+=arr(90,30,124,30)+arr(90,90,124,90)+arr(206,32,234,54)+arr(206,88,234,70);
+  g+=T(166,10,"meilleur next-hop","ax")+T(166,122,"tous les labels reçus","ax")+T(273,96,"meilleurs labels","ax");
+  return svg(g,"Construction de la LFIB à partir de la RIB et de la LIB",320,130);},
+ pece(){let g="";const pts=[[24,"CE",0],[78,"PE",1],[134,"P",0],[190,"P",0],[246,"PE",1],[300,"CE",0]];
+  g+='<rect x="56" y="30" width="212" height="58" rx="10" class="fz"/>'+T(162,24,"cœur MPLS de l'opérateur","ax");
+  for(let i=0;i<5;i++)g+='<path d="M'+(pts[i][0]+15)+' 60H'+(pts[i+1][0]-15)+'" class="fl"/>';
+  pts.forEach(p=>g+=node(p[0],60,p[1],p[2],15));
+  g+=T(24,104,"client","ax")+T(78,104,"VRF","ax")+T(162,104,"ignore les VPN","ax")+T(246,104,"VRF","ax")+T(300,104,"client","ax");
+  g+=T(160,128,"CE : pas de MPLS · PE : fait les VPN · P : commute seulement","ax");
+  return svg(g,"Architecture d'un VPN MPLS : CE, PE et P",320,138);},
+ vrf(){let g="";g+=frame(110,14,120,110)+T(170,30,"PE","ft");
+  g+=box(122,40,96,30,"fa","VRF red")+box(122,82,96,30,"fz2","VRF blue");
+  g+=node(36,55,"CE",0,14)+node(36,98,"CE",0,14)+'<path d="M50 55H122M50 98H122" class="fl"/>';
+  g+=T(36,80,"Red","ax")+T(36,124,"Blue","ax")+T(86,48,"192.168.1.0/24","ax")+T(86,91,"192.168.1.0/24","ax");
+  g+=T(275,62,"tables","ax")+T(275,76,"séparées","ax");
+  return svg(g,"Un PE avec deux VRF : les mêmes préfixes ne se mélangent pas",320,134);},
+ vpnv4(){let g="";g+=box(10,34,198,34,"fa","RD : 64 bits")+box(210,34,100,34,"fz2","IPv4 : 32 bits");
+  g+=T(160,22,"route VPNv4 = 96 bits","ft")+T(160,92,"exemple : 100:1:192.168.1.0/24","ax");
+  return svg(g,"Une route VPNv4 : RD de 64 bits suivi de l'adresse IPv4",320,104);},
+ rt(){let g="";g+=frame(10,20,110,74)+frame(200,20,110,74)+T(65,14,"PE1 · VRF red","ax")+T(255,14,"PE2 · VRF red","ax");
+  g+=T(65,46,"export 1:1","ft")+T(65,76,"import 3:3","ft")+T(255,46,"export 3:3","ft")+T(255,76,"import 1:1","ft");
+  g+=arr(112,42,204,72,"fa-s")+arr(208,42,116,72,"fl");
+  g+=T(160,122,"Chaque VRF importe le RT que l'autre exporte","ax");
+  return svg(g,"Route Target : l'export d'un PE est l'import de l'autre",320,130);},
+ topos(){let g="";const m=[[40,30],[120,30],[40,100],[120,100]];
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)g+='<path d="M'+m[i][0]+' '+m[i][1]+'L'+m[j][0]+' '+m[j][1]+'" class="fl"/>';
+  m.forEach(p=>g+=node(p[0],p[1],"",0,10));
+  const c=[240,65],sp=[[190,26],[290,26],[190,104],[290,104]];
+  sp.forEach(p=>g+='<path d="M'+c[0]+' '+c[1]+'L'+p[0]+' '+p[1]+'" class="fl"/>');
+  sp.forEach(p=>g+=node(p[0],p[1],"",0,10));g+=node(c[0],c[1],"hub",1,17);
+  g+=T(80,134,"mesh : 1 seul RT","ax")+T(240,134,"hub and spoke : RT différents","ax");
+  return svg(g,"Topologies mesh et hub and spoke",320,142);},
+ trust(){let g="";g+='<rect x="8" y="22" width="112" height="96" rx="8" class="fz"/>'+T(64,16,"zone de confiance","ax");
+  g+=box(184,34,128,72,"fz2","")+T(248,56,"cloud","ft")+T(248,78,"f(Enc d1, Enc d2)","ax")+T(248,94,"ne voit rien en clair","ax");
+  g+=T(64,50,"d1, d2","ft")+T(64,74,"Enc →","ax")+T(64,100,"← Dec","ax");
+  g+=arr(120,52,182,52)+T(151,44,"Enc(d)","ax");
+  g+=arr(182,92,120,92)+T(151,110,"Enc(R)","ax");
+  return svg(g,"Chiffrement homomorphe : le cloud calcule sur des chiffrés",320,128);},
+ vote(){let g="";["Enc(v₁)","Enc(v₂)","…","Enc(vₙ)"].forEach((t,i)=>{g+=box(8,10+i*28,64,22,i===2?"fbox":"fz2",t);g+=arr(74,21+i*28,128,62,"fm");});
+  g+='<circle cx="146" cy="62" r="18" class="fa"/>'+T(146,67,"Σ","ft");
+  g+=arr(166,62,206,62)+box(208,48,58,28,"fz2","Enc(Σv)");
+  g+=arr(268,62,296,62)+T(300,58,"Dec","ax","start")+T(300,72,"= total","ax","start");
+  g+=T(146,132,"on additionne les chiffrés, on ne déchiffre que le total","ax");
+  return svg(g,"Vote homomorphe : seul le total est déchiffré",330,140);},
+ phe(){return tab(["Famille","Opération sur les chiffrés","Exemples"],[["PHE","× seulement","RSA, ElGamal (de base)"],["PHE","+ seulement","Paillier, ElGamal exponentiel"],["FHE","+ et ×","Gentry 2009 (réseaux euclidiens)"],["Aucune","ni + ni ×","AES, XOR"]]);},
+ modes(){let g="";const row=(y,t,segs)=>{g+=T(4,y-8,t,"ft","start");let x=4;segs.forEach(s=>{g+=box(x,y,s[1]-2,26,s[2],s[0]);x+=s[1];});};
+  row(28,"Mode transport",[["IP d'origine",74,"fz2"],["ESP",40,"fa"],["TCP + données",106,"fk2"],["trailer",50,"fk2"],["ICV",40,"fbox"]]);
+  row(92,"Mode tunnel",[["Nouvel IP",62,"fz2"],["ESP",36,"fa"],["IP d'origine + TCP + données",146,"fk2"],["trailer",42,"fk2"],["ICV",28,"fbox"]]);
+  return svg(g,"ESP en mode transport et en mode tunnel",318,128)+leg('<i class="sq k"></i> chiffré <i class="sq a"></i> en-tête ESP (SPI, séquence)');},
+ esp(){let g="";let x=4;[["Nouvel IP",58,"fz2"],["SPI · Seq",54,"fa"],["IV",24,"fbox"],["IP interne · TCP · données",134,"fk2"],["Trailer",42,"fk2"],["ICV",32,"fbox"]].forEach(s=>{g+=box(x,40,s[1]-2,30,s[2],s[0]);x+=s[1];});
+  g+='<path d="M140 80V88H314V80" class="fl"/>'+T(227,102,"chiffré","ax");
+  g+='<path d="M62 30V22H314V30" class="fd"/>'+T(188,16,"authentifié par l'ICV","ax");
+  g+=T(174,124,"Internet voit seulement : IP des passerelles, SPI, séquence","ax");
+  return svg(g,"Paquet ESP en mode tunnel : ce qui est chiffré et ce qui est authentifié",348,132);},
+ ike(){let g="";g+=T(60,16,"GW A","ft")+T(260,16,"GW B","ft")+'<path d="M60 24V188M260 24V188" class="fm"/>';
+  const m=[[40,1,"1 · SAi1, KEi, Ni"],[72,0,"2 · SAr1, KEr, Nr"],[116,1,"3 · {IDi, CERT, AUTH, SAi2, TS}"],[148,0,"4 · {IDr, CERT, AUTH, SAr2, TS}"]];
+  m.forEach(r=>{g+=r[1]?arr(62,r[0],258,r[0]+8,r[0]>100?"fa-s":"fl"):arr(258,r[0],62,r[0]+8,r[0]>100?"fa-s":"fl");g+=T(160,r[0]-2,r[2],"ax");});
+  g+=T(160,94,"IKE_SA_INIT : en clair, Diffie-Hellman","ax")+T(160,176,"IKE_AUTH : chiffré → IKE SA + 1re CHILD_SA","ax");
+  return svg(g,"IKEv2 : quatre messages en deux allers-retours",320,196)+leg('<i class="lnk"></i> en clair <i class="lna"></i> chiffré');},
+ steps(){let g="";const s=["Trafic intéressant","IKE phase 1","IKE phase 2","Transfert chiffré","Fermeture"];
+  s.forEach((t,i)=>{const x=6+i*63;g+=box(x,36,58,48,i===3?"fa":"fz2","");g+=T(x+29,30,""+(i+1),"ft");
+   const w=t.split(" "),ls=w.length>2?[w[0],w.slice(1).join(" ")]:w;ls.forEach((l,k)=>g+=S(x+29,56+k*14,l));if(i<4)g+=arr(x+58,60,x+63,60);});
+  g+=T(160,106,"phase 1 : IKE SA · phase 2 : SA IPsec · fin : durée de vie","ax");
+  return svg(g,"IPsec en cinq étapes",322,116);}
 };})();
 </script>
 <script>
@@ -1173,14 +1395,17 @@ LEVELS.forEach(l=>l.qs.forEach((q,i)=>{q.id=l.id+"."+i;q.lvl=l;QMAP[q.id]=q;}));
 const ALLQ=Object.values(QMAP);
 const MIN=6e4,HOUR=36e5,DAY=864e5;
 const DIFF={
- facile:{n:"Facile",s:"Mode QCM",d:"Tu choisis parmi 4 réponses, même pour les calculs. 3 vies par chapitre.",lives:3,fin:4,free:false},
- normale:{n:"Normale",s:"Questions-réponses",d:"Pas de propositions : tu écris ta réponse, puis tu la compares à la correction. Les calculs sont vérifiés automatiquement. 3 vies.",lives:3,fin:4,free:true},
+ facile:{n:"Facile",s:"Mode QCM",d:"Tu choisis parmi 4 réponses, même pour les calculs. 3 vies par chapitre : à 0, le chapitre n’est pas validé et il faut le recommencer.",lives:3,fin:4,free:false},
+ normale:{n:"Normale",s:"Questions-réponses",d:"Pas de propositions : tu écris ta réponse, puis tu la compares à la correction. Les calculs sont vérifiés automatiquement. 3 vies : à 0, le chapitre est à recommencer.",lives:3,fin:4,free:true},
  hardcore:{n:"Hardcore",s:"Une seule vie",d:"Questions-réponses, une seule vie : la moindre erreur et tu recommences le chapitre. Examen blanc sans faute.",lives:1,fin:1,free:true}};
 const TEMPO={
  express:{n:"Express",s:"1 jour",days:1,learn:1,per:"h",d:"Tout le cours aujourd'hui. Chaque question réussie fait +1 de maîtrise par heure : 3 heures de révisions pour tout maîtriser."},
  normal:{n:"Normal",s:"7 jours",days:7,learn:5,per:"d",d:"2 à 3 chapitres par jour pendant 5 jours, puis 2 jours de révisions. Chaque jour, toutes les questions vues reviennent : +1 de maîtrise par jour."},
  tunnel:{n:"Tunnel",s:"2 semaines et +",days:14,learn:11,per:"d",d:"1 chapitre par jour pendant 11 jours, puis révisions. Chaque jour, toutes les questions vues reviennent : +1 de maîtrise par jour."}};
-const RANKS=[[0,"Gueux"],[300,"Pillard"],[700,"Guerrier"],[1200,"Berserker"],[1800,"Chef de horde"],[2600,"Barbare légendaire"]];
+const RANKS=[[0,"Gueux"],[150,"Va-nu-pieds"],[500,"Pillard"],[1050,"Maraudeur"],[1700,"Écumeur"],[2550,"Guerrier"],[3500,"Brute"],[4600,"Hache-de-fer"],[5850,"Berserker"],[7150,"Briseur de boucliers"],[8650,"Pourfendeur"],[10200,"Chef de clan"],[11900,"Fléau des plaines"],[13700,"Seigneur de guerre"],[15600,"Chef de horde"],[17600,"Mangeur de tempêtes"],[19750,"Crâne d’acier"],[21950,"Conquérant"],[24300,"Fléau des royaumes"],[26700,"Roi barbare"],[29250,"Empereur des steppes"],[31850,"Titan"],[34550,"Briseur de dieux"],[37400,"Légende vivante"],[40300,"Mythe des plaines"],[43300,"Héros des sagas"],[46400,"Demi-dieu"],[49600,"Avatar de la guerre"],[52850,"Barbare légendaire"],[56200,"Barbare suprême"]];
+const PRESTIGE=5000;
+function rankOf(xp){let i=0;RANKS.forEach((k,j)=>{if(xp>=k[0])i=j;});const top=RANKS[RANKS.length-1][0];if(xp>=top+PRESTIGE){const st=Math.floor((xp-top)/PRESTIGE);return {i:RANKS.length-1+st,name:"Barbare éternel ★"+st,lo:top+st*PRESTIGE,hi:top+(st+1)*PRESTIGE};}
+  const nx=RANKS[i+1];return {i,name:RANKS[i][1],lo:RANKS[i][0],hi:nx?nx[0]:RANKS[i][0]+PRESTIGE};}
 const BADGES=[
 ["Progression","first","1","Premier sang","Boucler ton premier chapitre"],
 ["Progression","trio","3","Échauffement","Boucler 3 chapitres"],
@@ -1209,6 +1434,12 @@ const BADGES=[
 ["Assiduité","q500","500","Légionnaire","Répondre à 500 questions"],
 ["Assiduité","xp1k","1k","Mille XP","Atteindre 1 000 XP"],
 ["Assiduité","xp3k","3k","Trois mille XP","Atteindre 3 000 XP"],
+["Assiduité","xp10k","10k","Dix mille XP","Atteindre 10 000 XP"],
+["Assiduité","xp25k","25k","Vingt-cinq mille XP","Atteindre 25 000 XP"],
+["Assiduité","xp50k","50k","Cinquante mille XP","Atteindre 50 000 XP"],
+["Assiduité","rk10","R12","Chef de clan","Atteindre le rang 12 : Chef de clan"],
+["Assiduité","rk20","R20","Roi barbare","Atteindre le rang 20 : Roi barbare"],
+["Assiduité","rk30","R30","Barbare suprême","Atteindre le dernier rang : Barbare suprême"],
 ["Assiduité","d3","3j","Trois jours de suite","Jouer 3 jours d'affilée"],
 ["Assiduité","d7","7j","Semaine de fer","Jouer 7 jours d'affilée"],
 ["Assiduité","rev","↻","Révision du jour","Terminer une séance de révisions"],
@@ -1234,24 +1465,27 @@ let STORE={cur:null,sessions:{}};
 try{const r=localStorage.getItem(KEY);if(r)STORE=Object.assign(STORE,JSON.parse(r));}catch(e){}
 let S=STORE.cur&&STORE.sessions[STORE.cur]?STORE.sessions[STORE.cur]:Object.assign(fresh("normale","normal"),{setup:false});
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(STORE));}catch(e){}};
+Object.values(STORE.sessions||{}).forEach(x=>{if(x&&x.done)Object.keys(x.done).forEach(k=>{if(x.done[k]&&x.done[k].g==="D")delete x.done[k];});});
 const save=()=>{if(!S.setup)return;const k=skey(S.diff,S.tempo);STORE.sessions[k]=S;STORE.cur=k;try{localStorage.setItem(KEY,JSON.stringify(STORE));}catch(e){}};
 const period=()=>{const d=new Date();const p=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();return T().per==="h"?p+"T"+d.getHours():p;};
 const earned=id=>S.box[id]&&S.box[id].p===period();
 const D=()=>DIFF[S.diff]||DIFF.normale,T=()=>TEMPO[S.tempo]||TEMPO.normal;
 const bx=id=>S.box[id]?S.box[id].b:0;
 const mastered=qs=>qs.filter(q=>bx(q.id)>=3).length;
-const pct=qs=>qs.length?Math.round(mastered(qs)/qs.length*100):0;
+const pct=qs=>qs.length?Math.round(qs.reduce((a,q)=>a+Math.min(3,bx(q.id)),0)/(qs.length*3)*100):0;
 const doneN=()=>LEVELS.filter(l=>S.done[l.id]).length;
 const isOpen=i=>i===0||(i<LEVELS.length?!!S.done[ALL[i-1].id]:doneN()===LEVELS.length);
 const nextTxt=()=>T().per==="h"?"dans une heure":"demain";
-function show(id){const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));window.scrollTo(0,0);autofocus();},230);}
+function show(id){if(id!=="quiz"&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));window.scrollTo(0,0);autofocus();},230);}
 function autofocus(){if(document.querySelector(".ov,.wk"))return;const v=document.querySelector(".view.on");if(!v)return;const el=v.querySelector("[data-af]")||v.querySelector(".btn.y:not(:disabled)")||v.querySelector("button:not(:disabled)");if(el)el.focus({preventScroll:true});}
 function hud(){
-  let r=RANKS[0],nx=null;RANKS.forEach((k,i)=>{if(S.xp>=k[0]){r=k;nx=RANKS[i+1]||null;}});
-  $("#rank").textContent=r[1];$("#xpt").textContent=nx?S.xp+" / "+nx[0]+" XP":S.xp+" XP";
-  $("#xpg").style.width=(nx?(S.xp-r[0])/(nx[0]-r[0])*100:100)+"%";
+  const r=rankOf(S.xp);
+  $("#rank").textContent=r.name;$("#rank").title="Rang "+(r.i+1)+(r.i<RANKS.length-1?" sur "+RANKS.length:" · prestige");$("#xpt").textContent=S.xp+" / "+r.hi+" XP";
+  $("#xpg").style.width=Math.min(100,(S.xp-r.lo)/(r.hi-r.lo)*100)+"%";
+  if(S.setup){if(S.rk===undefined)S.rk=r.i;else if(r.i>S.rk){S.rk=r.i;rankUp(r);}}
   $("#mst").textContent=pct(ALLQ)+" %";$("#mode").textContent=S.setup?D().n+" · "+T().n:"Choisir";
 }
+function rankUp(r){const d=document.createElement("div");d.className="rankup";d.innerHTML="<small>Nouveau rang · "+(r.i+1)+(r.i<RANKS.length-1?" / "+RANKS.length:"")+"</small><b>"+esc(r.name)+"</b>";document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
 function toast(b){const t=document.createElement("div");t.className="toast";t.innerHTML="<b>Badge : "+esc(b[2])+"</b>"+esc(b[3]);document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 function award(id){if(S.badges.includes(id))return;S.badges.push(id);save();setTimeout(()=>toast(BADGES.find(b=>b[0]===id)),500);}
 const st=()=>{S.st=S.st||{};return S.st;};
@@ -1266,7 +1500,7 @@ function badges(){if(!S.setup)return;const d=doneN(),o=st(),p=pct(ALLQ);
   A(LEVELS.some(l=>S.done[l.id]&&S.done[l.id].hc),"hc");A(o.sprint,"sprint");A((o.calc||0)>=20,"calc");A((o.free||0)>=20,"writer");
   A(p>=25,"m25");A(p>=50,"m50");A(p>=75,"m75");A(mastered(ALLQ)===ALLQ.length,"master");
   A(S.hadMiss&&!S.miss.length,"carnet");A((o.fix||0)>=20,"fix20");
-  A((o.ans||0)>=100,"q100");A((o.ans||0)>=500,"q500");A(S.xp>=1000,"xp1k");A(S.xp>=3000,"xp3k");
+  A((o.ans||0)>=100,"q100");A((o.ans||0)>=500,"q500");A(S.xp>=1000,"xp1k");A(S.xp>=3000,"xp3k");A(S.xp>=10000,"xp10k");A(S.xp>=25000,"xp25k");A(S.xp>=50000,"xp50k");A(S.xp>=10200,"rk10");A(S.xp>=26700,"rk20");A(S.xp>=56200,"rk30");
   A(S.days>=3,"d3");A(S.days>=7,"d7");A((o.rev||0)>=1,"rev");A((o.revDays||[]).length>=5,"rev5");
   A(o.wiki,"wiki");A((o.secs||[]).length>=20,"wiki20");A(o.search,"search");A(o.theme,"theme");A((o.kb||0)>=20,"kb");A(o.early,"early");A(o.night,"night");
   A(new Set(Object.values(STORE.sessions||{}).filter(x=>(x.xp||0)>0).map(x=>x.diff)).size>=3,"poly");
@@ -1403,7 +1637,9 @@ function top(){
   return '<div class="qtop" id="qtop"><button class="x" id="quit" aria-label="Quitter">×</button><div class="gauge"><i style="width:'+(R.ok/R.total*100)+'%"></i></div>'+lv+'<span class="cmb" id="cmb">'+(R.combo>=2?"×"+R.combo:"")+'</span></div>';
 }
 function fmtN(v,dec){return (Math.round(v*10**dec)/10**dec).toFixed(dec).replace(".",",").replace(/^-0(,0+)?$/,"0$1");}
-function instQ(q){
+function fmtE(e){const L=String(e).split("\n"),u=new Set();return '<p>'+linkify(L[0],null,u)+'</p>'+(L.length>1?'<div class="steps">'+L.slice(1).map(x=>'<div>'+linkify(x,null,u)+'</div>').join("")+'</div>':'');}
+function instQ(q0){const q=instQ0(q0);if(q.fk&&!q.fig&&typeof FIG!=="undefined"&&FIG[q.fk])return Object.assign({},q,{fig:FIG[q.fk](),side:q.side||"right"});return q;}
+function instQ0(q){
   if(!q.g||typeof GEN==="undefined"||!GEN[q.g])return q;
   let i=R.inst[q.id];if(!i){try{i=GEN[q.g](q.p||{});}catch(e){return q;}R.inst[q.id]=i;}
   const o=Object.assign({},q,i);if(!i.qo)delete o.qo;if(i.o){delete o.n;delete o.t;}if(i.n!==undefined)delete o.o;if(i.tf===undefined)delete o.tf;return o;
@@ -1412,7 +1648,7 @@ function nextPos(id,n){
   let bag=R.bag[n];if(!bag||!bag.length)bag=R.bag[n]=shuffle([...Array(n).keys()]);
   S.lp=S.lp||{};const last=S.lp[id];let k=bag.findIndex(x=>x!==last);if(k<0)k=0;const pos=bag.splice(k,1)[0];S.lp[id]=pos;return pos;
 }
-function placeOpts(q){
+function placeOpts(q){if(q.fixo)return [...q.o].sort().map(t=>({t,ok:t===q.o[0]}));
   let w=q.o.slice(1);if(q.oh&&bx(q.id)>=2)w=shuffle(q.oh).concat(shuffle(w)).slice(0,q.o.length-1);
   const list=shuffle(w).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:q.o[0],ok:true});return list;
 }
@@ -1429,7 +1665,7 @@ function numOpts(q){
   let k=2;while(out.length<3){const s=fmtN(n+step*k++,dec);if(!seen.has(s)){seen.add(s);out.push(s);}}
   const list=shuffle(out).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:right,ok:true});return list;
 }
-function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
+function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+codeTxt(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
   const q=instQ(R.queue[0]),REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
@@ -1438,8 +1674,8 @@ function ask(){
   else if(q.n!==undefined){R.opts=numOpts(q);body=optsHTML("");kind="Calcul";}
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
   else{R.opts=placeOpts(q);body=optsHTML("");kind="QCM";}
-  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
-  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));bindLinks($("#v-quiz .q"));
+  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button>'+(q.n!==undefined?'<button class="btn g" id="calcB" aria-pressed="false" title="Calculatrice (Ctrl+K)"><span>Calculatrice</span></button>':'')+'<button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
+  $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));if($("#calcB"))$("#calcB").onclick=()=>calcShow(!document.querySelector("#calc:not(.out)"));calcSync();bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);
   const n=$("#num");if(n){n.oninput=()=>$("#act").disabled=!n.value.trim();setTimeout(()=>n.focus(),300);}
@@ -1449,7 +1685,7 @@ function ask(){
 function pick(k){if(R.done||R.phase)return;R.sel=k;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.k===k));$("#act").disabled=false;}
 function reveal(){
   const q=R.cur,f=$("#free");f.disabled=true;R.phase="judge";
-  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+esc(q.o[0])+'</p></div></div><p class="exp">'+linkify(q.e,null,new Set())+'</p><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
+  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+codeTxt(q.o[0])+'</p></div></div><div class="exp">'+fmtE(q.e)+'</div><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
   $("#act").style.display="none";
   bindLinks($("#reveal"));$("#jY").onclick=()=>judge(true);$("#jN").onclick=()=>judge(false);$("#jY").focus();
 }
@@ -1483,8 +1719,8 @@ function apply(ok,right){
   S.box[q.id]=box;save();hud();badges();
   const back=R.mode!=="final"&&(R.lives>0||!R.max);
   const fb=$("#fb");fb.className="fb on"+(ok?"":" ko");
-  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3><p>'+linkify(q.e,null,new Set())+'</p><p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
-  bindLinks(fb);$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
+  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+codeTxt(right))+'</h3>'+fmtE(q.e)+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
+  bindLinks(fb);calcUse();$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
   if(ok&&R.combo>=2)$("#cmb").classList.add("bump");
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
 }
@@ -1499,7 +1735,7 @@ function end(win){
   save();hud();badges();boardSubmit(true);
   const i=ALL.indexOf(l),nx=ALL[i+1];
   const title=m==="review"?"Révisions faites":m==="carnet"?"Carnet travaillé":win?(m==="final"?"Examen réussi !":l.boss?"Boss vaincu !":"Chapitre bouclé !"):"K.O.";
-  const sub=m==="review"||m==="carnet"?"Maîtrise globale : "+pct(ALLQ)+" %. "+(dueList().length?"Il reste "+dueList().length+" question(s) à revoir "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+".":"Toutes tes questions reviennent "+nextTxt()+"."):win?(m==="final"?"Tu tiens tout le cours. Vise maintenant 100 % de maîtrise.":"Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":"")):(R.diff==="hardcore"?"Une erreur et c’est fini : c’est la règle du Hardcore. ":"Plus de vies. ")+"Tes erreurs sont dans le carnet : relis la fiche et relance.";
+  const sub=m==="review"||m==="carnet"?"Maîtrise globale : "+pct(ALLQ)+" %. "+(dueList().length?"Il reste "+dueList().length+" question(s) à revoir "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+".":"Toutes tes questions reviennent "+nextTxt()+"."):win?(m==="final"?"Tu tiens tout le cours. Vise maintenant 100 % de maîtrise.":"Maîtrise du chapitre : "+pct(l.qs)+" %."+(nx&&i<LEVELS.length?" Suivant : "+nx.code+" · "+nx.name+".":"")):(R.diff==="hardcore"?"Une erreur et c’est fini : c’est la règle du Hardcore. ":"Plus de vies. ")+"Chapitre non validé : le suivant reste verrouillé tant que tu ne l’as pas réussi. Tes erreurs sont dans le carnet : relis la fiche et relance.";
   $("#v-result").innerHTML='<div class="res"><div><span class="tag'+(win?"":" p")+'">'+esc((l?l.code+" · "+l.name:"Entraînement")+" · "+DIFF[R.diff].n)+'</span><h2>'+esc(title)+'</h2><p class="lead">'+esc(sub)+'</p><div class="rstats"><div class="tile"><b>'+R.ok+'/'+R.total+'</b><span>réussies</span></div><div class="tile"><b>+'+(R.gain+bonus)+'</b><span>XP'+(bonus?" dont "+bonus+" de bonus":"")+'</span></div><div class="tile"><b>×'+R.top+'</b><span>meilleur combo</span></div></div><div class="btns">'+
   (win&&m==="level"&&nx&&isOpen(i+1)?'<button class="btn y" id="nB"><span>Chapitre suivant</span></button>':"")+
   (l?'<button class="btn'+(win?"":" y")+'" id="aB"><span>'+(win?"Viser le rang S":"Retenter")+'</span></button>':"")+
@@ -1513,13 +1749,13 @@ function end(win){
 function carnet(){
   const ls=S.miss.map(id=>QMAP[id]).filter(Boolean);
   $("#v-list").innerHTML='<div class="pnl"><span class="tag p">Carnet</span><h2>Tes pièges</h2><p class="lead">Chaque erreur arrive ici. Elle en sort quand tu la réussis en séance carnet, ou quand elle atteint 3/3 de maîtrise.</p>'+
-  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+esc(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
+  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+codeTxt(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
   $("#v-list #bk").onclick=menu;if($("#v-list #go"))$("#v-list #go").onclick=()=>run(null,"carnet");show("list");
 }
 function badgeView(){
-  const o=S.st||{},prog={calc:[o.calc,20],writer:[o.free,20],fix20:[o.fix,20],q100:[o.ans,100],q500:[o.ans,500],xp1k:[S.xp,1000],xp3k:[S.xp,3000],d3:[S.days,3],d7:[S.days,7],rev5:[(o.revDays||[]).length,5],wiki20:[(o.secs||[]).length,20],kb:[o.kb,20],c30:[S.best,30],S5:[LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length,5],m25:[pct(ALLQ),25],m50:[pct(ALLQ),50],m75:[pct(ALLQ),75],master:[pct(ALLQ),100]};
+  const o=S.st||{},prog={calc:[o.calc,20],writer:[o.free,20],fix20:[o.fix,20],q100:[o.ans,100],q500:[o.ans,500],xp1k:[S.xp,1000],xp3k:[S.xp,3000],xp10k:[S.xp,10000],xp25k:[S.xp,25000],xp50k:[S.xp,50000],rk10:[S.xp,10200],rk20:[S.xp,26700],rk30:[S.xp,56200],d3:[S.days,3],d7:[S.days,7],rev5:[(o.revDays||[]).length,5],wiki20:[(o.secs||[]).length,20],kb:[o.kb,20],c30:[S.best,30],S5:[LEVELS.filter(l=>S.done[l.id]&&S.done[l.id].g==="S").length,5],m25:[pct(ALLQ),25],m50:[pct(ALLQ),50],m75:[pct(ALLQ),75],master:[pct(ALLQ),100]};
   const LIST=BADGES.filter(b=>BOARD||b[4]!=="Horde"),cats=[...new Set(LIST.map(b=>b[4]))];
-  $("#v-list").innerHTML='<div class="pnl" style="max-width:1040px"><span class="tag">Succès</span><h2>'+S.badges.filter(id=>LIST.some(b=>b[0]===id)).length+' sur '+LIST.length+'</h2><p class="lead">Les succès sont propres à chaque session.</p>'+cats.map(c=>'<h3 class="gh">'+esc(c)+'</h3><div class="bgs">'+BADGES.filter(b=>b[4]===c).map(b=>{const got=S.badges.includes(b[0]),pr=prog[b[0]];
+  $("#v-list").innerHTML='<div class="pnl" style="max-width:1040px"><span class="tag">Succès</span><h2>'+S.badges.filter(id=>LIST.some(b=>b[0]===id)).length+' sur '+LIST.length+'</h2><p class="lead">Les succès sont propres à chaque session.</p>'+(()=>{const r=rankOf(S.xp);return '<h3 class="gh">Rangs · '+(r.i+1)+' / '+RANKS.length+'</h3><div class="rks">'+RANKS.map((k,i)=>'<div class="rk1'+(i<r.i||(i===r.i)?" got":"")+(i===Math.min(r.i,RANKS.length-1)?" cur":"")+'"><b>'+(i+1)+'</b><span>'+esc(k[1])+'</span><small>'+k[0].toLocaleString("fr-FR")+' XP</small></div>').join("")+'<div class="rk1'+(r.i>=RANKS.length?" got cur":"")+'"><b>★</b><span>Barbare éternel</span><small>+1 étoile / '+PRESTIGE.toLocaleString("fr-FR")+' XP</small></div></div>';})()+cats.map(c=>'<h3 class="gh">'+esc(c)+'</h3><div class="bgs">'+BADGES.filter(b=>b[4]===c).map(b=>{const got=S.badges.includes(b[0]),pr=prog[b[0]];
     const bar=!got&&pr?'<i class="bgp"><i style="width:'+Math.min(100,Math.round((pr[0]||0)/pr[1]*100))+'%"></i></i><small class="bgn">'+Math.min(pr[0]||0,pr[1])+' / '+pr[1]+'</small>':"";
     return '<div class="bg'+(got?" got":"")+'"><div class="md">'+esc(b[1])+'</div><div><b>'+esc(b[2])+'</b><br><span>'+esc(b[3])+'</span>'+bar+'</div></div>';}).join("")+'</div>').join("")+
   '<div class="btns" style="margin-top:24px"><button class="btn y" id="bk"><span>Sommaire</span></button></div></div>';
@@ -1549,7 +1785,7 @@ document.addEventListener("keydown",e=>{
   if(a&&a.tagName==="TEXTAREA"){const atStart=a.selectionStart===0&&a.selectionEnd===0,atEnd=a.selectionStart===a.value.length;if(!((dir[1]<0&&atStart)||(dir[1]>0&&atEnd)))return;}
   if(a&&a.tagName==="INPUT"&&!dir[1])return;
   const scope=document.querySelector(".wk")||document.querySelector(".ov")||document;
-  const roots=scope===document?[$(".hud"),document.querySelector(".view.on")]:[scope];
+  const roots=scope===document?[$(".hud"),document.querySelector(".view.on"),$("#calc")]:[scope];
   const els=roots.flatMap(r=>r?[...r.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),textarea:not(:disabled)')]:[]).filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=="hidden";});
   if(!els.length)return;
   if(!a||a===document.body||!els.includes(a)){e.preventDefault();const vis=els.filter(x=>{const r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;});(vis.find(x=>x.matches(".btn.y,.opt,.ch,.wksb.on"))||vis[0]||els[0]).focus({preventScroll:true});return;}
@@ -1568,7 +1804,8 @@ const GL=GLOSS.slice().sort((a,b)=>b[0].length-a[0].length);
 const GLMAP={};GL.forEach(([t,id])=>{GLMAP[t.toLowerCase()]=id;});
 const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const GLRE=new RegExp("(?<![\\p{L}\\d_])("+GL.map(g=>reEsc(g[0])).join("|")+")(?![\\p{L}\\d_])","giu");
-function linkify(text,cur,used){
+function linkify(text,cur,used){if(String(text).includes("`"))return String(text).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':linkify0(p,cur,used)).join("");return linkify0(text,cur,used);}
+function linkify0(text,cur,used){
   let out="",last=0;text=String(text);
   text.replace(GLRE,(m,t,off)=>{const id=GLMAP[t.toLowerCase()];if(!id||id===cur||used.has(id)||!SEC[id])return m;used.add(id);
     out+=esc(text.slice(last,off))+'<a href="#" class="wl" data-s="'+id+'" title="'+esc(SEC[id].page.code+" · "+SEC[id].h)+'">'+esc(m)+'</a>';last=off+m.length;return m;});
@@ -1576,7 +1813,7 @@ function linkify(text,cur,used){
 }
 function bindLinks(root){if(!root)return;root.querySelectorAll("a.wl").forEach(a=>a.onclick=e=>{e.preventDefault();wiki(a.dataset.s);});}
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b);});
+const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,"").replace(/`/g,""));});
 function secFor(q){
   const p=WIKI.find(w=>w.id===q.lvl.id);const txt=norm(q.q+" "+q.e+" "+(q.o?q.o[0]:""));
   const toks=[...new Set(txt.match(/[a-z0-9_]{4,}/g)||[])];const gl=[];(q.q+" "+q.e).replace(GLRE,(m,t)=>{gl.push(GLMAP[t.toLowerCase()]);return m;});
@@ -1586,10 +1823,11 @@ function secFor(q){
 }
 function renderBody(b,cur){
   const used=new Set();let h="",ul=false,pre=[];
-  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(esc).join("\n")+"</pre>";pre=[];}};
+  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(hl).join("\n")+"</pre>";pre=[];}};
   b.split("\n").forEach(line=>{
     if(line.startsWith("> ")){if(ul){h+="</ul>";ul=false;}pre.push(line.slice(2));return;}
     endPre();
+    if(line.startsWith("!fig ")){if(ul){h+="</ul>";ul=false;}const k=line.slice(5).trim();if(typeof FIG!=="undefined"&&FIG[k])h+='<figure class="wfig">'+FIG[k]()+'</figure>';return;}
     if(line.startsWith("- ")){if(!ul){h+="<ul>";ul=true;}h+="<li>"+linkify(line.slice(2),cur,used)+"</li>";return;}
     if(ul){h+="</ul>";ul=false;}
     if(line.startsWith("## "))h+="<h4>"+esc(line.slice(3))+"</h4>";
@@ -1623,7 +1861,7 @@ function go(id){
 function search(qs){
   const q=norm(qs.trim()),A=$("#wkA");if(!q){A.dataset.mode="";WK.page=null;go(WK.hist[WK.hist.length-1]||WIKI[0].sections[0].id);return;}
   const hits=Object.values(SEC).filter(x=>SECTXT[x.id].includes(q));if(S.setup&&q.length>=3&&!st().search){st().search=1;save();badges();}A.dataset.mode="search";
-  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
+  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ").replace(/`/g,"").replace(/^!fig .*$/gm,"");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
   A.scrollTop=0;A.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#wkS").value="";A.dataset.mode="";WK.page=null;go(b.dataset.s);});
 }
 function closeWiki(){const wk=document.querySelector(".wk");if(wk)wk.remove();WK.page=null;if(WK.ret&&document.contains(WK.ret)&&WK.ret!==document.body)WK.ret.focus({preventScroll:true});else autofocus();}
@@ -1636,7 +1874,7 @@ async function rpc(name,body){
     if(!r.ok)throw new Error("HTTP "+r.status);const tx=await r.text();return tx?JSON.parse(tx):null;}finally{clearTimeout(t);}
 }
 const cleanPseudo=p=>String(p||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20);
-function sessStats(x){return {xp:x.xp||0,mastery:Math.round(ALLQ.filter(q=>x.box&&x.box[q.id]&&x.box[q.id].b>=3).length/ALLQ.length*100),chapters:LEVELS.filter(l=>x.done&&x.done[l.id]).length};}
+function sessStats(x){return {xp:x.xp||0,mastery:Math.round(ALLQ.reduce((a,q)=>a+Math.min(3,(x.box&&x.box[q.id]&&x.box[q.id].b)||0),0)/(ALLQ.length*3)*100),chapters:LEVELS.filter(l=>x.done&&x.done[l.id]).length};}
 function allSess(){const ss=Object.values(STORE.sessions||{});if(S.setup&&!ss.includes(S))ss.push(S);return ss;}
 function myStats(){const ss=allSess().map(sessStats);
   return {xp:ss.reduce((a,x)=>a+x.xp,0),mastery:Math.max(0,...ss.map(x=>x.mastery)),chapters:Math.max(0,...ss.map(x=>x.chapters))};}
@@ -1725,6 +1963,119 @@ $("#modeB").onclick=()=>{R=null;settings();};
 $("#gearB").onclick=prefs;if(BOARD)$("#lbB").onclick=()=>{R=null;boardView();};else $("#lbB").remove();$("#bookB").onclick=()=>wiki(R&&R.cur?secFor(R.cur):undefined);
 applyPrefs();
 hud();titleScreen();
+/* ---------- CALCULATRICE SCIENTIFIQUE (questions de calcul) ---------- */
+const CALC={open:false,expr:"",ans:0,hist:[]};
+const canim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);};
+const CKEYMAP={"Enter":"EQ","=":"EQ","Backspace":"DEL","*":"×","/":"÷","-":"−",".":",","x":"×"};
+function calcFlashKey(k){const v=CKEYMAP[k]||k;const b=[...document.querySelectorAll("#calc .ck")].find(x=>x.dataset.v===v||x.textContent===v);if(b)canim(b,"hit");}
+function calcEval(src){
+  const s=src.replace(/\s+/g,"").replace(/,/g,".").replace(/[×·]/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").replace(/²/g,"^2").replace(/π/g,"pi");
+  let i=0;
+  const peek=()=>s[i],eat=c=>{if(s.startsWith(c,i)){i+=c.length;return true;}return false;};
+  const FN={sqrt:Math.sqrt,"√":Math.sqrt,ln:Math.log,log:Math.log10,exp:Math.exp,sin:Math.sin,cos:Math.cos,tan:Math.tan,abs:Math.abs};
+  function expr(){let v=term();for(;;){if(eat("+"))v+=term();else if(eat("-"))v-=term();else return v;}}
+  function term(){let v=unary();for(;;){if(eat("*"))v*=unary();else if(eat("/"))v/=unary();
+    else if(i<s.length&&/[0-9.(a-zπ√]/i.test(peek()))v*=unary();else return v;}}
+  function unary(){if(eat("-"))return -unary();if(eat("+"))return unary();return power();}
+  function power(){const b=postfix();if(eat("^"))return Math.pow(b,unary());return b;}
+  function postfix(){let v=atom();while(eat("!")){if(v<0||v>170||v%1)throw 0;let f=1;for(let k=2;k<=v;k++)f*=k;v=f;}return v;}
+  function atom(){
+    if(eat("(")){const v=expr();eat(")");return v;}
+    if(eat("√")){return Math.sqrt(atom());}
+    const m=/^[a-z]+/i.exec(s.slice(i));
+    if(m){const w=m[0].toLowerCase();
+      for(const f of Object.keys(FN))if(f!=="√"&&w.startsWith(f)&&w.length===f.length){i+=f.length;return FN[f](atom());}
+      if(w==="pi"){i+=2;return Math.PI;}if(w==="ans"){i+=3;return CALC.ans;}if(w==="e"){i+=1;return Math.E;}
+      if(w.startsWith("pi")){i+=2;return Math.PI;}if(w.startsWith("ans")){i+=3;return CALC.ans;}if(w[0]==="e"){i+=1;return Math.E;}
+      throw 0;}
+    const n=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));if(!n)throw 0;i+=n[0].length;return parseFloat(n[0]);
+  }
+  if(!s)throw 0;const v=expr();if(i<s.length)throw 0;if(!isFinite(v))throw 0;return v;
+}
+function calcFmt(v){if(Math.abs(v)<1e-12)return "0";const a=Math.abs(v);let t=(a>=1e12||a<1e-6)?v.toExponential(6).replace(/\.?0+e/,"e"):String(+v.toPrecision(10));return t.replace(".",",").replace(/^-/,"−");}
+const CK=[["ln","ln("],["exp","exp("],["log","log("],["√","√("],["xʸ","^"],
+  ["(","("],[")",")"],["π","π"],["e","e"],["x²","^2"],
+  ["7"],["8"],["9"],["÷","÷"],["←","DEL"],
+  ["4"],["5"],["6"],["×","×"],["C","CLR"],
+  ["1"],["2"],["3"],["−","−"],["Ans","Ans"],
+  ["0"],[",",","],["n!","!"],["+","+"],["=","EQ"]];
+function calcHTML(){
+  return '<div class="calc" id="calc" role="dialog" aria-label="Calculatrice scientifique"><div class="ch2"><b>Calculatrice</b><button class="cx" id="calcX" aria-label="Fermer la calculatrice">×</button></div>'+
+  '<input id="calcI" autocomplete="off" spellcheck="false" inputmode="decimal" aria-label="Expression à calculer" placeholder="ex. ln(0,8) ou 1 − 0,3² − 0,7²">'+
+  '<div class="cres" id="calcR" aria-live="polite">&nbsp;</div>'+
+  '<div class="ckeys">'+CK.map(k=>'<button class="ck'+(/^\d$/.test(k[0])||k[0]===","?" d":k[1]==="EQ"?" eq":"")+'" data-v="'+esc(k[1]||k[0])+'">'+esc(k[0])+'</button>').join("")+'</div>'+
+  '<div class="chist" id="calcH"></div><button class="cuse" id="calcU" disabled>Mettre le résultat dans ma réponse</button></div>';
+}
+function calcPreview(){const r=$("#calcR");if(!r)return;try{const v=calcEval($("#calcI").value),t="= "+calcFmt(v);if(r.textContent!==t){r.textContent=t;canim(r,"tick");}r.classList.remove("err");}catch(e){r.textContent=$("#calcI").value.trim()?"…":" ";}}
+function calcEq(){const inp=$("#calcI");try{const v=calcEval(inp.value);CALC.ans=v;CALC.hist.unshift(inp.value.trim()+" = "+calcFmt(v));CALC.hist=CALC.hist.slice(0,4);
+    $("#calcH").innerHTML=CALC.hist.map((h,k)=>'<div'+(k?'':' class="new"')+'>'+esc(h)+'</div>').join("");inp.value=calcFmt(v).replace("−","-");$("#calcR").textContent="= "+calcFmt(v);$("#calcR").classList.remove("err");canim($("#calcR"),"pop");canim($("#calc"),"flash");calcUse();if(!$("#calcU").disabled)canim($("#calcU"),"ready");}
+  catch(e){$("#calcR").textContent="Expression invalide";$("#calcR").classList.add("err");canim($("#calc"),"shake");}}
+function calcUse(){const u=$("#calcU");if(!u)return;u.style.display=$("#num")?"":"none";u.disabled=!($("#num")&&!$("#num").disabled&&CALC.hist.length);}
+function calcInsert(v){const inp=$("#calcI");
+  if(v==="EQ")return calcEq();
+  if(v==="CLR"){inp.value="";calcPreview();inp.focus();return;}
+  if(v==="DEL"){const a=inp.selectionStart,b=inp.selectionEnd;if(a!==b)inp.setRangeText("",a,b,"end");else if(a>0)inp.setRangeText("",a-1,a,"end");calcPreview();return;}
+  const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;inp.setRangeText(v,a,b,"end");calcPreview();}
+function calcShow(on){
+  CALC.open=on;let c=$("#calc");if(on)document.body.classList.add("calcon");
+  if(c&&c.classList.contains("out")){c.remove();c=null;}
+  if(!on){if(c){c.classList.add("out");document.body.classList.remove("calcon");setTimeout(()=>c.remove(),document.body.classList.contains("noanim")?0:220);}const b=$("#calcB");if(b)b.setAttribute("aria-pressed","false");return;}
+  if(!c){document.body.insertAdjacentHTML("beforeend",calcHTML());c=$("#calc");
+    $("#calcH").innerHTML=CALC.hist.map(h=>'<div>'+esc(h)+'</div>').join("");
+    const inp=$("#calcI");inp.value=CALC.expr;
+    inp.addEventListener("input",()=>{CALC.expr=inp.value;calcPreview();});
+    c.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){e.preventDefault();e.stopPropagation();calcShow(false);const b=$("#calcB");if(b)b.focus();return;}
+      if(e.target===inp&&!e.ctrlKey&&!e.metaKey&&e.key.length<=9)calcFlashKey(e.key);
+      if(e.target===inp){if(e.key==="Enter"){e.preventDefault();e.stopPropagation();calcEq();CALC.expr=inp.value;}else if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")e.stopPropagation();}
+      else if(e.key==="Enter"||e.key===" "){e.stopPropagation();}
+    });
+    c.querySelectorAll(".ck").forEach(b=>b.onclick=()=>{canim(b,"hit");calcInsert(b.dataset.v);CALC.expr=$("#calcI").value;if(matchMedia("(pointer:fine)").matches)$("#calcI").focus();});
+    $("#calcX").onclick=()=>calcShow(false);
+    $("#calcU").onclick=()=>{const n=$("#num");if(!n||n.disabled)return;n.value=calcFmt(CALC.ans).replace("−","-");n.dispatchEvent(new Event("input"));canim(n,"calcfill");canim($("#calcU"),"sent");n.focus();};
+    calcPreview();calcUse();bump("calcUse");
+  }
+  const b=$("#calcB");if(b){b.setAttribute("aria-pressed","true");canim(b,"calcon2");}
+  setTimeout(()=>{const i=$("#calcI");if(i)i.focus({preventScroll:true});calcFit();},50);
+}
+function calcFit(){/* petit écran : la calculatrice est en bas, on fait remonter la question et le bouton Valider au-dessus */
+  const c=$("#calc"),a=$("#act");if(!c||!a||innerWidth>1000)return;const d=a.getBoundingClientRect().bottom-c.getBoundingClientRect().top+12;if(d>0)window.scrollBy({top:d,behavior:"smooth"});}
+function calcSync(){
+  /* appelé après chaque rendu de question : garde la calculatrice ouverte seulement sur les questions de calcul */
+  const q=R&&R.cur,need=!!(q&&q.n!==undefined);
+  if(!need&&$("#calc")){$("#calc").remove();document.body.classList.remove("calcon");}
+  else if(need&&CALC.open&&!$("#calc"))calcShow(true);else if(need&&$("#calc"))setTimeout(calcFit,300);
+  calcUse();
+}
+document.addEventListener("keydown",e=>{
+  /* raccourci : touche « ² » ou Ctrl+K sur une question de calcul */
+  if(!R||!R.cur||R.cur.n===undefined||!$("#v-quiz").classList.contains("on")||document.querySelector(".ov,.wk"))return;
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!document.querySelector("#calc:not(.out)"));}
+});
+
+/* ---------- CODE : coloration Python (questions, réponses, wiki) ---------- */
+const HL_KW=/^(import|from|as|def|return|for|in|if|elif|else|None|True|False|and|or|not|lambda|with|print|class|while)$/;
+function hl(src){
+  const re=/(#.*$)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|([A-Za-z_À-ÿ][\wÀ-ÿ]*)|(\s+)|([\s\S])/g;
+  let out="",m,prev="";
+  while((m=re.exec(src))){
+    const t=m[0],rest=src.slice(re.lastIndex);
+    if(m[1])out+='<i class="hc">'+esc(t)+'</i>';
+    else if(m[2])out+='<i class="hs">'+esc(t)+'</i>';
+    else if(m[3])out+='<i class="hn">'+esc(t)+'</i>';
+    else if(m[4]){
+      const call=/^\s*\(/.test(rest),kw=/^\s*=(?!=)/.test(rest)&&/[(,]\s*$/.test(src.slice(0,m.index));
+      const cls=HL_KW.test(t)?"hk":prev==="."?(call?"hf":"ha"):kw?"hp":call?(/^[A-Z]/.test(t)?"hy":"hf"):/^[A-Z][a-z]+[A-Z]/.test(t)||/^(SVC|Ridge|Lasso)$/.test(t)?"hy":"";
+      out+=cls?'<i class="'+cls+'">'+esc(t)+'</i>':esc(t);
+    }
+    else if(m[5])out+=t;
+    else out+=/[@=+\-*/<>%]/.test(t)?'<i class="ho">'+esc(t)+'</i>':esc(t);
+    if(!m[5])prev=t;
+  }
+  return out;
+}
+const codeTxt=t=>String(t).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':esc(p)).join("");
+
 }
 
 </script>
